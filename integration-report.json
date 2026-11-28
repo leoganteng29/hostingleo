@@ -1,0 +1,325 @@
+{
+  "generatedAt": "2026-11-28T13:06:32.540Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "summary": {
+    "checks": 63,
+    "errors": 0
+  },
+  "results": [
+    {
+      "name": "GET /api/health",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "health services",
+      "ok": true,
+      "detail": "redis=true"
+    },
+    {
+      "name": "GET /",
+      "ok": true,
+      "detail": "200, 15512 byte"
+    },
+    {
+      "name": "GET /tools",
+      "ok": true,
+      "detail": "200, 27919 byte"
+    },
+    {
+      "name": "GET /hosting",
+      "ok": true,
+      "detail": "200, 14306 byte"
+    },
+    {
+      "name": "GET /docs",
+      "ok": true,
+      "detail": "200, 11867 byte"
+    },
+    {
+      "name": "GET /login",
+      "ok": true,
+      "detail": "200, 3319 byte"
+    },
+    {
+      "name": "GET /p/contoh",
+      "ok": true,
+      "detail": "200, 12227 byte"
+    },
+    {
+      "name": "GET /404",
+      "ok": true,
+      "detail": "200, 11793 byte"
+    },
+    {
+      "name": "CSP & Three.js pin pada HTML",
+      "ok": true,
+      "detail": "script-src jsdelivr + three@0.160.1"
+    },
+    {
+      "name": "GET /vendor/gsap.min.js",
+      "ok": true,
+      "detail": "200, 73357 byte"
+    },
+    {
+      "name": "GET /vendor/ScrollTrigger.min.js",
+      "ok": true,
+      "detail": "200, 44683 byte"
+    },
+    {
+      "name": "GET /vendor/SplitText.min.js",
+      "ok": true,
+      "detail": "200, 7955 byte"
+    },
+    {
+      "name": "GET /vendor/lenis-lite.js",
+      "ok": true,
+      "detail": "200, 3454 byte"
+    },
+    {
+      "name": "GET /api/docs",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "dokumentasi endpoints",
+      "ok": true,
+      "detail": "5 endpoint v1"
+    },
+    {
+      "name": "POST /api/auth/login (salah)",
+      "ok": true,
+      "detail": "401 INVALID_CREDENTIALS"
+    },
+    {
+      "name": "POST /api/auth/login (benar)",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "cookie httpOnly nexus_session",
+      "ok": true,
+      "detail": "nexus_session"
+    },
+    {
+      "name": "GET /api/auth/session",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "CSRF guard admin",
+      "ok": true,
+      "detail": "403 FORBIDDEN"
+    },
+    {
+      "name": "GET /api/admin/stats",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "field dashboard real",
+      "ok": true,
+      "detail": "11 field"
+    },
+    {
+      "name": "GET /api/admin/users",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "POST /api/admin/users",
+      "ok": true,
+      "detail": "201 ok:true"
+    },
+    {
+      "name": "GET /api/admin/licenses",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "POST /api/admin/licenses",
+      "ok": true,
+      "detail": "201 ok:true"
+    },
+    {
+      "name": "api key dibuat",
+      "ok": true,
+      "detail": "nx_live_vjq_…"
+    },
+    {
+      "name": "webhook Telegram /link",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "POST /api/v1/hash tanpa key",
+      "ok": true,
+      "detail": "401 UNAUTHORIZED"
+    },
+    {
+      "name": "POST /api/v1/hash",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "sha256 hex valid",
+      "ok": true,
+      "detail": "f5cfcb570b7edac2…"
+    },
+    {
+      "name": "POST /api/v1/obfuscate",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "output obfuscate",
+      "ok": true,
+      "detail": "2985 byte"
+    },
+    {
+      "name": "POST /api/v1/minify",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "output minify",
+      "ok": true,
+      "detail": "function tambah(n,t){return n+t}"
+    },
+    {
+      "name": "POST /api/v1/encrypt",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "AES-256-GCM payload",
+      "ok": true,
+      "detail": "310000 iterasi"
+    },
+    {
+      "name": "POST /api/v1/paste",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "paste dari API menghasilkan id",
+      "ok": true,
+      "detail": "bez8FxGqcwk"
+    },
+    {
+      "name": "POST /api/tools/process",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "tool output",
+      "ok": true,
+      "detail": "12 byte"
+    },
+    {
+      "name": "POST /api/paste",
+      "ok": true,
+      "detail": "201 ok:true"
+    },
+    {
+      "name": "paste id & url",
+      "ok": true,
+      "detail": "yrj5pnWKWjo https://fair-maps-notice.loca.lt/p/yrj5pnWKWjo"
+    },
+    {
+      "name": "GET /api/paste/:id",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "GET /api/paste/:id?raw=1",
+      "ok": true,
+      "detail": "200, isi cocok"
+    },
+    {
+      "name": "POST /api/paste (password)",
+      "ok": true,
+      "detail": "201 ok:true"
+    },
+    {
+      "name": "unlock password salah",
+      "ok": true,
+      "detail": "401 INVALID_PASSWORD"
+    },
+    {
+      "name": "unlock password benar",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "isi paste terenkripsi password",
+      "ok": true,
+      "detail": "utf8"
+    },
+    {
+      "name": "GET /api/qr",
+      "ok": true,
+      "detail": "200 image/png"
+    },
+    {
+      "name": "GET /api/admin/broadcast",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "POST /api/admin/broadcast",
+      "ok": true,
+      "detail": "201 ok:true"
+    },
+    {
+      "name": "GET /api/admin/logs",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "log admin terisi",
+      "ok": true,
+      "detail": "100 entri"
+    },
+    {
+      "name": "GET /api/admin/telegram",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "webhook Telegram tanpa secret",
+      "ok": true,
+      "detail": "401 INVALID_WEBHOOK_SECRET"
+    },
+    {
+      "name": "webhook Telegram secret valid",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "webhook WhatsApp tanpa secret",
+      "ok": true,
+      "detail": "401 INVALID_WA_SECRET"
+    },
+    {
+      "name": "webhook WhatsApp secret valid",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "balasan WA /help",
+      "ok": true,
+      "detail": "NEXUS WA GATEWAY"
+    },
+    {
+      "name": "POST /api/auth/logout",
+      "ok": true,
+      "detail": "200 ok:true"
+    },
+    {
+      "name": "sesi hilang setelah logout",
+      "ok": true,
+      "detail": "401 UNAUTHORIZED"
+    }
+  ]
+}

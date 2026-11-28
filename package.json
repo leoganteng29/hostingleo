@@ -1,0 +1,33 @@
+{
+  "name": "nexus-code-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NEXUS CODE HUB — code toolkit, encrypted vault, paste hosting, admin panel and bot API for Telegram & WhatsApp.",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "check": "node scripts/check.js",
+    "smoke": "node scripts/smoke-test.js",
+    "integration": "node scripts/integration-test.js",
+    "test": "npm run check && npm run smoke",
+    "hash-password": "node scripts/hash-password.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "1.1.1",
+    "@wasm-fmt/ruff_fmt": "^0.15.20",
+    "bcryptjs": "3.0.3",
+    "clean-css": "5.3.3",
+    "html-minifier-terser": "7.2.0",
+    "javascript-obfuscator": "4.1.1",
+    "prettier": "3.10.1",
+    "qrcode": "1.5.4",
+    "terser": "5.51.4"
+  },
+  "overrides": {
+    "undici": "6.29.0"
+  }
+}

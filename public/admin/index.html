@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="Dashboard admin NEXUS CODE HUB dengan statistik nyata dari Redis.">
+  <meta name="robots" content="index,follow">
+  <title>Dashboard — NEXUS CODE HUB</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous" defer></script>
+  <script src="/vendor/gsap.min.js" defer></script>
+  <script src="/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/vendor/SplitText.min.js" defer></script>
+  <script src="/vendor/lenis-lite.js" defer></script>
+  <script src="/js/app.js" defer></script>
+  <script src="/js/landing.js" defer></script>
+  <script src="/js/shell.js" defer></script>
+  <script src="/js/pages/dashboard.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <div class="ambient-bg" aria-hidden="true"><span class="cloud cloud-a"></span><span class="cloud cloud-b"></span></div>
+  <div class="app-shell" id="app-shell">
+    
+  <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+    <div class="sidebar-head">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg class="plane-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M27.5 4.5 3.8 14.1l9.8 3.6 4.1 10.2 9.8-23.4Z" fill="currentColor"/><path d="M13.6 17.7 27.5 4.5 17.7 27.9" stroke="#bfdbfe" stroke-width="1.3" stroke-linejoin="round" opacity=".8"/></svg></span>
+        <span class="brand-copy">
+          <span class="brand-name">NEXUS CODE HUB</span>
+          <span class="brand-sub">toolkit • bot • api</span>
+        </span>
+      </div>
+      <button class="icon-btn collapse-btn sidebar-collapse" id="sidebar-collapse" type="button" aria-label="Ciutkan sidebar" aria-pressed="false" title="Ciutkan sidebar">
+        <svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+      <button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Tutup menu" title="Tutup menu">
+        <svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="sidebar-search">
+      <label class="side-search search-field" for="sidebar-search">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <input id="sidebar-search" type="search" placeholder="Cari menu..." autocomplete="off" aria-label="Cari menu">
+        <span class="search-hint">⌘K</span>
+      </label>
+    </div>
+    <nav class="side-nav" aria-label="Menu utama">
+      <div class="sidebar-scroll">
+        <div class="nav-group">
+          <a class="nav-item" data-nav="home" href="/"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="nav-label">Beranda</span></a>
+          <a class="nav-item" data-nav="tools" href="/tools"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2 2 0 0 0 2.8 2.8l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.8 2.8-2.8-.7-.7-2.8z"/></svg><span class="nav-label">Code Tools</span><span class="nav-badge">PRO</span></a>
+          <a class="nav-item" data-nav="hosting" href="/hosting"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM3 3h18v4H3zM9 12h6v2H9z"/></svg><span class="nav-label">Hosting & Paste</span></a>
+        </div>
+        <div class="nav-group" id="custom-nav-group"></div>
+        <div class="section-title">BOT &amp; API <button class="section-add" id="section-add" type="button" aria-label="Tambah pintasan" title="Tambah pintasan">+</button></div>
+        <div class="nav-group">
+          <a class="nav-item" data-nav="dashboard" href="/admin"><span class="nav-dot" style="--dot:#22d3ee"></span><span class="nav-label">Dashboard</span></a>
+          <a class="nav-item" data-nav="users" href="/admin/users"><span class="nav-dot" style="--dot:#8b7cf6"></span><span class="nav-label">User</span></a>
+          <a class="nav-item" data-nav="licenses" href="/admin/licenses"><span class="nav-dot" style="--dot:#ffd75e"></span><span class="nav-label">Lisensi</span></a>
+          <a class="nav-item" data-nav="broadcast" href="/admin/broadcast"><span class="nav-dot" style="--dot:#ff8fc7"></span><span class="nav-label">Broadcast</span></a>
+          <a class="nav-item" data-nav="logs" href="/admin/logs"><span class="nav-dot" style="--dot:#ef4d6a"></span><span class="nav-label">Log & Monitoring</span></a>
+          <a class="nav-item" data-nav="docs" href="/docs"><span class="nav-dot" style="--dot:#a3e635"></span><span class="nav-label">Dokumentasi API</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="pro-card">
+        <h4>Go Pro ✨</h4>
+        <p>Batas harian lebih besar, file hingga 4 MB, dan prioritas antrean bot.</p>
+        <button class="btn btn-yellow btn-sm" type="button" data-pro-upgrade>Upgrade</button>
+      </div>
+      <div class="side-links">
+        <a class="side-link" href="/docs"><span>?</span> Pusat bantuan</a>
+        <a class="side-link" href="/admin/logs"><span>◎</span> Monitoring</a>
+      </div>
+      <div class="profile side-profile">
+        <span class="avatar avatar-mini" aria-hidden="true">NX</span>
+        <span class="profile-meta profile-copy">
+          <span class="profile-name" id="profile-name">Owner</span>
+          <span class="profile-status"><span class="online-dot"></span> Online</span>
+        </span>
+        <a class="icon-btn profile-more" id="profile-menu" href="/login" aria-label="Keluar" title="Ganti akun"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5v16h6M14 8l4 4-4 4M9 12h9"/></svg></a>
+      </div>
+    </div>
+  </aside>
+    <div class="main-column">
+      <main class="content-panel" id="main" tabindex="-1">
+        <div class="content-inner">
+          <div class="topbar">
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false">
+      <svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="topbar-title"><span class="topbar-kicker">NEXUS CODE HUB</span><strong><b>NEXUS</b> / <span>Dashboard</span></strong></div>
+    <div class="spacer"></div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="quick-search" type="button" aria-label="Cari menu" data-tip="Cari menu" title="Cari menu"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></button>
+      <span class="badge info" id="health-chip">Mengecek status...</span><button class="btn btn-sm" type="button" id="refresh-stats">Refresh</button>
+      <a class="sec-chip" id="sec-chip" href="/admin/logs" aria-label="Buka monitoring" data-tip="Status sistem"><span class="sec-dot"></span><span>Lokal</span></a>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Ganti aksen" data-tip="Ganti aksen" title="Ganti aksen"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 14 9l5.8 2-5.8 2-2 5.8-2-5.8-5.8-2L10 9l2-5.8Z"/><path d="m18.8 16.5.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5Z"/></svg></button>
+      <a class="icon-btn" id="top-settings-btn" href="/admin" aria-label="Pengaturan admin" data-tip="Pengaturan" title="Pengaturan"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 13h8M8 17h6"/></svg></a>
+      <div class="avatar top-avatar" aria-hidden="true">NX</div>
+    </div>
+  </div>
+  <div class="dash-header">
+    <div class="dash-heading"><span class="eyebrow">Overview</span><h1 id="dash-greeting">Dashboard</h1><p id="dash-subtitle">Statistik langsung dari Redis — bukan angka contoh.</p></div>
+    <div class="dash-actions">
+      <div class="dash-tools">
+        <span class="dash-date" id="dash-date">Hari ini</span>
+        <a class="btn btn-outline-plus" href="/tools" aria-label="Buka semua tools" title="Buka tools"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+      </div>
+      <div class="dash-tools"><a class="btn" href="/admin/logs">Monitoring</a><a class="btn btn-primary" href="/tools">+ Buka Tools</a></div>
+    </div>
+  </div>
+
+  <div class="section stat-strip" id="stat-grid">
+    <div class="card stat"><div class="stat-top"><span class="stat-label">Loading</span><span class="stat-icon"><span class="loading-ring"></span></span></div><div class="stat-value">…</div><div class="stat-foot">Mengambil data Redis</div></div>
+    <div class="card stat"><div class="stat-top"><span class="stat-label">Loading</span><span class="stat-icon"><span class="loading-ring"></span></span></div><div class="stat-value">…</div><div class="stat-foot">Mengambil data Redis</div></div>
+    <div class="card stat"><div class="stat-top"><span class="stat-label">Loading</span><span class="stat-icon"><span class="loading-ring"></span></span></div><div class="stat-value">…</div><div class="stat-foot">Mengambil data Redis</div></div>
+    <div class="card stat"><div class="stat-top"><span class="stat-label">Loading</span><span class="stat-icon"><span class="loading-ring"></span></span></div><div class="stat-value">…</div><div class="stat-foot">Mengambil data Redis</div></div>
+  </div>
+
+  <div class="section insights-shell">
+    <div class="insights-label"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 14 9l5.8 2-5.8 2-2 5.8-2-5.8-5.8-2L10 9l2-5.8Z"/><path d="m18.8 16.5.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5Z"/></svg><strong>INSIGHTS</strong></div>
+    <div class="insights">
+      <div class="insight"><span class="insight-icon blue"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2 2 0 0 0 2.8 2.8l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.8 2.8-2.8-.7-.7-2.8z"/></svg></span><strong>Toolkit siap dipakai</strong><a class="link" href="/tools">Buka tools →</a></div>
+      <div class="insight"><span class="insight-icon cyan"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM3 3h18v4H3zM9 12h6v2H9z"/></svg></span><strong>Paste hosting dengan expiry &amp; password</strong><a class="link" href="/hosting">Buat paste →</a></div>
+      <div class="insight"><span class="insight-icon indigo"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 8h6V4h-6z"/></svg></span><strong>User, lisensi, dan bot dalam satu panel</strong><a class="link" href="/admin/users">Kelola akses →</a></div>
+      <div class="insight"><span class="insight-icon amber"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 13h8M8 17h6"/></svg></span><strong>API v1 untuk Telegram &amp; WhatsApp</strong><a class="link" href="/docs">Baca docs →</a></div>
+    </div>
+  </div>
+
+  <div class="section panels">
+    <div class="card panel">
+      <div class="panel-head"><div><span class="eyebrow">Aktivitas</span><h3 class="card-title mt-8">Request 7 hari terakhir</h3><p class="panel-sub">Data request dan pemakaian tool dari Redis</p></div><div class="panel-tools"><div class="segmented" role="group" aria-label="Seri grafik"><button type="button" class="active" data-series="requests">Request</button><button type="button" data-series="tools">Tool</button></div><span class="badge hot" id="series-total">—</span></div></div>
+      <div id="request-chart"><div class="skeleton" style="height:150px"></div></div>
+      <div class="chart-legend"><span><i></i>Request API</span><span><i class="dashed"></i>Rata-rata harian</span></div>
+    </div>
+    <div class="card panel gauge-card">
+      <div class="panel-head"><div><span class="eyebrow">Kesehatan</span><h3 class="card-title mt-8">Status Redis</h3></div><a class="link" href="/admin/logs">Detail →</a></div>
+      <div class="gauge-wrap">
+        <svg class="gauge-svg" viewBox="0 0 160 100" role="img" aria-label="Kesehatan Redis"><path class="gauge-track" d="M16 86 A64 64 0 0 1 144 86"></path><path class="gauge-value-arc" id="health-arc" d="M16 86 A64 64 0 0 1 144 86" stroke-dasharray="201.1" stroke-dashoffset="201.1"></path></svg>
+        <div class="gauge-center"><strong id="health-gauge-value">—</strong><small>redis sehat</small></div>
+      </div>
+      <div class="gauge-legend"><span><i style="background:#5145d9"></i>Status <b id="health-gauge-text">Mengecek</b></span></div>
+    </div>
+  </div>
+
+  <div class="section bento">
+    <div class="card card-pad span-5">
+      <div class="spread"><div><span class="eyebrow">Terbaru</span><h3 class="card-title mt-8">Log terakhir</h3></div><a class="btn btn-sm btn-ghost" href="/admin/logs">Semua log →</a></div>
+      <div class="mini-list mt-16" id="recent-logs"><div class="mini-row"><span class="mi">◌</span><span><strong>Memuat log…</strong><small>Redis</small></span></div></div>
+    </div>
+    <div class="card card-pad span-4">
+      <div class="spread"><div><span class="eyebrow">Populer</span><h3 class="card-title mt-8">Pemakaian tool</h3></div><a class="btn btn-sm btn-ghost" href="/tools">Tools →</a></div>
+      <div class="mini-list mt-16" id="tool-usage"><div class="mini-row"><span class="mi">◌</span><span><strong>Memuat…</strong><small>Statistik</small></span></div></div>
+    </div>
+    <div class="card card-pad challenge-card span-3">
+      <div class="challenge-top"><span class="eyebrow">Bot &amp; webhook</span></div>
+      <h3 class="card-title mt-8">Status Telegram</h3>
+      <p class="challenge-q" id="bot-status">Mengecek konfigurasi bot...</p>
+      <div class="row"><span class="badge hot" id="bot-chip">—</span></div>
+      <a class="btn btn-primary btn-block mt-16" href="/admin/broadcast">Buka broadcast →</a>
+    </div>
+  </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+  <nav class="bottom-nav" aria-label="Navigasi cepat">
+    <a class="bottom-item" data-nav="home" href="/"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><small>Beranda</small></a>
+    <a class="bottom-item" data-nav="tools" href="/tools"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2 2 0 0 0 2.8 2.8l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.8 2.8-2.8-.7-.7-2.8z"/></svg><small>Tools</small></a>
+    <a class="bottom-item" data-nav="hosting" href="/hosting"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM3 3h18v4H3zM9 12h6v2H9z"/></svg><small>Hosting</small></a>
+    <a class="bottom-item active" data-nav="dashboard" href="/admin"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 8h6V4h-6z"/></svg><small>Admin</small></a>
+    <a class="bottom-item" data-nav="docs" href="/docs"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 13h8M8 17h6"/></svg><small>Docs</small></a>
+  </nav>
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-11-28T13:05:50.206Z",
+  "summary": {
+    "jsFiles": 68,
+    "htmlFiles": 12,
+    "apiFiles": 28,
+    "envVariables": 42,
+    "errors": 0
+  },
+  "results": [
+    {
+      "name": "node --check semua file JS",
+      "ok": true,
+      "detail": "68 file OK"
+    },
+    {
+      "name": "Validasi JSON",
+      "ok": true,
+      "detail": "package.json, package-lock.json, vercel.json valid"
+    },
+    {
+      "name": "HTML: seimbang, viewport, tanpa inline script",
+      "ok": true,
+      "detail": "12 halaman OK"
+    },
+    {
+      "name": "Aset lokal, vendor di-upload, Three.js pin",
+      "ok": true,
+      "detail": "4 vendor dipakai, three@0.160.1"
+    },
+    {
+      "name": "CSS responsif + reduced motion + shell kaca",
+      "ok": true,
+      "detail": "820px, 640px, reduced motion OK"
+    },
+    {
+      "name": "Class UI memiliki gaya CSS",
+      "ok": true,
+      "detail": "271 class OK"
+    },
+    {
+      "name": "Referensi ID HTML/JS valid",
+      "ok": true,
+      "detail": "54 referensi OK"
+    },
+    {
+      "name": "Dependency eksternal terdeklarasi",
+      "ok": true,
+      "detail": "7 paket OK"
+    },
+    {
+      "name": "Environment variables terdaftar",
+      "ok": true,
+      "detail": "42 variabel OK"
+    },
+    {
+      "name": "Struktur 28 handler API",
+      "ok": true,
+      "detail": "28 handler OK"
+    },
+    {
+      "name": "Simulasi rute API utama",
+      "ok": true,
+      "detail": "22 rute OK"
+    },
+    {
+      "name": "Routing Vercel & clean URL",
+      "ok": true,
+      "detail": "12 rewrite OK"
+    },
+    {
+      "name": "Paritas routing dev-server",
+      "ok": true,
+      "detail": "12 target halaman + API lokal tersedia"
+    },
+    {
+      "name": "Frontend tanpa eval/debugger/document.write",
+      "ok": true,
+      "detail": "14 file OK"
+    }
+  ]
+}
