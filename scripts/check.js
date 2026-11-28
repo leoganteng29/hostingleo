@@ -12,7 +12,7 @@ const { builtinModules } = require('module');
 
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
-const API_DIR = path.join(ROOT, 'api');
+const API_DIR = path.join(ROOT, 'server');
 const LIB_DIR = path.join(ROOT, 'lib');
 const SCRIPTS_DIR = path.join(ROOT, 'scripts');
 const JS_DIRS = [API_DIR, LIB_DIR, SCRIPTS_DIR, path.join(PUBLIC_DIR, 'js')];
@@ -202,28 +202,28 @@ for (const file of apiFiles) {
 report('Struktur 28 handler API', handlerIssues.length === 0, handlerIssues.length ? handlerIssues.join(' | ') : `${apiFiles.length} handler OK`);
 
 const EXPECTED_ROUTES = [
-  ['GET', '/api/health', 'api/health.js'],
-  ['GET', '/api/docs', 'api/docs.js'],
-  ['POST', '/api/auth/login', 'api/auth/login.js'],
-  ['GET', '/api/auth/session', 'api/auth/session.js'],
-  ['POST', '/api/auth/logout', 'api/auth/logout.js'],
-  ['GET', '/api/admin/stats', 'api/admin/stats.js'],
-  ['GET', '/api/admin/users', 'api/admin/users/index.js'],
-  ['POST', '/api/admin/licenses', 'api/admin/licenses/index.js'],
-  ['GET', '/api/admin/broadcast', 'api/admin/broadcast.js'],
-  ['GET', '/api/admin/logs', 'api/admin/logs.js'],
-  ['GET', '/api/admin/telegram', 'api/admin/telegram.js'],
-  ['POST', '/api/tools/process', 'api/tools/process.js'],
-  ['POST', '/api/paste', 'api/paste/index.js'],
-  ['GET', '/api/paste/:id', 'api/paste/[id].js'],
-  ['GET', '/api/qr', 'api/qr.js'],
-  ['POST', '/api/v1/obfuscate', 'api/v1/obfuscate.js'],
-  ['POST', '/api/v1/minify', 'api/v1/minify.js'],
-  ['POST', '/api/v1/encrypt', 'api/v1/encrypt.js'],
-  ['POST', '/api/v1/paste', 'api/v1/paste.js'],
-  ['POST', '/api/v1/hash', 'api/v1/hash.js'],
-  ['POST', '/api/telegram/webhook', 'api/telegram/webhook.js'],
-  ['POST', '/api/wa/incoming', 'api/wa/incoming.js']
+  ['GET', '/api/health', 'server/health.js'],
+  ['GET', '/api/docs', 'server/docs.js'],
+  ['POST', '/api/auth/login', 'server/auth/login.js'],
+  ['GET', '/api/auth/session', 'server/auth/session.js'],
+  ['POST', '/api/auth/logout', 'server/auth/logout.js'],
+  ['GET', '/api/admin/stats', 'server/admin/stats.js'],
+  ['GET', '/api/admin/users', 'server/admin/users/index.js'],
+  ['POST', '/api/admin/licenses', 'server/admin/licenses/index.js'],
+  ['GET', '/api/admin/broadcast', 'server/admin/broadcast.js'],
+  ['GET', '/api/admin/logs', 'server/admin/logs.js'],
+  ['GET', '/api/admin/telegram', 'server/admin/telegram.js'],
+  ['POST', '/api/tools/process', 'server/tools/process.js'],
+  ['POST', '/api/paste', 'server/paste/index.js'],
+  ['GET', '/api/paste/:id', 'server/paste/[id].js'],
+  ['GET', '/api/qr', 'server/qr.js'],
+  ['POST', '/api/v1/obfuscate', 'server/v1/obfuscate.js'],
+  ['POST', '/api/v1/minify', 'server/v1/minify.js'],
+  ['POST', '/api/v1/encrypt', 'server/v1/encrypt.js'],
+  ['POST', '/api/v1/paste', 'server/v1/paste.js'],
+  ['POST', '/api/v1/hash', 'server/v1/hash.js'],
+  ['POST', '/api/telegram/webhook', 'server/telegram/webhook.js'],
+  ['POST', '/api/wa/incoming', 'server/wa/incoming.js']
 ];
 const routeIssues = [];
 for (const [method, route, rel] of EXPECTED_ROUTES) {
