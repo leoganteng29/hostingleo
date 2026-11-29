@@ -117,8 +117,8 @@ const cssText = cssFiles.map((file) => fs.readFileSync(file, 'utf8')).join('\n')
 const cssIssues = [];
 if (!/@media\s*\(max-width:\s*820px\)/.test(cssText)) cssIssues.push('media query 820px hilang');
 if (!/prefers-reduced-motion/.test(cssText)) cssIssues.push('reduced motion hilang');
-if (!/\.gsb\b/.test(cssText) || !/\.content-panel/.test(cssText)) cssIssues.push('shell kaca hilang');
-if (!/\.gsb-item\.active::before/.test(cssText)) cssIssues.push('inverse corner active pill hilang');
+if (!/\.dock\b/.test(cssText) || !/\.content-panel/.test(cssText)) cssIssues.push('shell kaca hilang');
+if (!/\.dock-arch/.test(cssText)) cssIssues.push('lengkung glow dock hilang');
 report('CSS responsif + reduced motion + shell kaca', cssIssues.length === 0, cssIssues.length ? cssIssues.join(' | ') : '820px, 640px, reduced motion OK');
 
 /* ---------------------------- 6. class & ID ref ---------------------------- */

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T00:44:36.317Z",
+  "generatedAt": "2026-11-29T01:38:09.701Z",
   "summary": {
     "jsFiles": 68,
     "htmlFiles": 12,
@@ -36,12 +36,12 @@
     {
       "name": "Class UI memiliki gaya CSS",
       "ok": true,
-      "detail": "276 class OK"
+      "detail": "234 class OK"
     },
     {
       "name": "Referensi ID HTML/JS valid",
       "ok": true,
-      "detail": "58 referensi OK"
+      "detail": "41 referensi OK"
     },
     {
       "name": "Dependency eksternal terdeklarasi",

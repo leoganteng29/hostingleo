@@ -1,0 +1,107 @@
+/* ==========================================================================
+   NEXUS CODE HUB — Glassy Dock (navigasi bawah)
+   Bar kaca melayang. Tab aktif dilingkari lengkung glow yang berpindah
+   dengan pegas, garis glow di tepi bawah terputus tepat di bawah tab aktif.
+   ========================================================================== */
+
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+.dock {
+  --dock-accent: #4fe3d0;
+  --dock-accent-rgb: 79, 227, 208;
+  --dock-ease: cubic-bezier(.22, 1, .36, 1);
+  --dock-spring: cubic-bezier(.34, 1.42, .64, 1);
+  --dock-h: 68px;
+
+  position: fixed; z-index: 45;
+  left: 50%; bottom: calc(12px + env(safe-area-inset-bottom));
+  width: min(560px, calc(100vw - 24px)); height: var(--dock-h);
+  transform: translateX(-50%);
+  display: grid; grid-template-columns: repeat(5, 1fr); align-items: stretch;
+  border-radius: calc(var(--dock-h) / 2);
+  overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(120% 90% at 50% -30%, rgba(255, 255, 255, .20), transparent 60%),
+    linear-gradient(180deg, rgba(38, 52, 138, .66), rgba(12, 18, 62, .80));
+  border: 1px solid rgba(255, 255, 255, .24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .42),
+    inset 0 -14px 24px rgba(2, 6, 30, .26),
+    0 24px 50px -14px rgba(10, 18, 90, .6),
+    0 6px 16px rgba(10, 18, 90, .18);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  transition: --i .55s var(--dock-spring);
+}
+html[data-accent="violet"] .dock { --dock-accent: #c9b8ff; --dock-accent-rgb: 201, 184, 255; }
+html[data-accent="cyan"] .dock { --dock-accent: #7ceeff; --dock-accent-rgb: 124, 238, 255; }
+.dock.dock-instant { transition: none; }
+
+/* garis glow di tepi bawah, terputus di bawah tab aktif */
+.dock::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; z-index: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(var(--dock-accent-rgb)) 14%, rgb(var(--dock-accent-rgb)) 86%, transparent);
+  box-shadow: 0 0 14px 1px rgba(var(--dock-accent-rgb), .75);
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--i) * 20%), transparent calc(var(--i) * 20%), transparent calc((var(--i) + 1) * 20%), #000 calc((var(--i) + 1) * 20%));
+  mask-image: linear-gradient(90deg, #000 calc(var(--i) * 20%), transparent calc(var(--i) * 20%), transparent calc((var(--i) + 1) * 20%), #000 calc((var(--i) + 1) * 20%));
+}
+
+/* lengkung glow yang mengikuti tab aktif */
+.dock-arch {
+  position: absolute; z-index: 0; top: 0; bottom: 0; left: 0; width: 20%; pointer-events: none;
+  transform: translateX(calc(var(--i) * 100%));
+}
+.dock-arch svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.dock-arch path {
+  fill: rgba(var(--dock-accent-rgb), .12);
+  stroke: rgb(var(--dock-accent-rgb)); stroke-width: 2.4; stroke-linecap: round; vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 5px rgba(var(--dock-accent-rgb), .9));
+}
+.dock.dock-none::after { -webkit-mask-image: none; mask-image: none; }
+.dock.dock-none .dock-arch { opacity: 0; }
+
+.dock-item {
+  position: relative; z-index: 1;
+  display: grid; align-content: center; justify-items: center; gap: 4px;
+  min-width: 0; color: rgba(255, 255, 255, .72); text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: color .3s var(--dock-ease);
+}
+.dock-ic { width: 22px; height: 22px; transition: transform .45s var(--dock-spring), filter .3s var(--dock-ease); }
+.dock-item small { font: 600 11px/1 var(--font-ui); letter-spacing: .01em; }
+@media (hover: hover) {
+  .dock-item:not(.active):hover { color: #fff; }
+  .dock-item:not(.active):hover .dock-ic { transform: translateY(-2px); }
+}
+.dock-item:active .dock-ic { transform: scale(.88); }
+.dock-item.active { color: #fff; }
+.dock-item.active .dock-ic { transform: translateY(-1px); color: rgb(var(--dock-accent-rgb)); filter: drop-shadow(0 0 8px rgba(var(--dock-accent-rgb), .8)); }
+.dock-item:focus-visible { outline: 2px solid #fff; outline-offset: -6px; border-radius: 26px; }
+
+/* tata letak halaman tanpa sidebar */
+body .app-shell { display: block; grid-template-columns: minmax(0, 1fr); padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+body .app-shell .main-column { max-width: 1480px; margin: 0 auto; }
+.toast-container { bottom: calc(100px + env(safe-area-inset-bottom)); }
+
+/* tombol akun di topbar (sebelumnya hanya ada di sidebar) */
+.top-avatar { padding: 0; font: 700 11px var(--font-ui); cursor: pointer; }
+@media (max-width: 767px) { .top-avatar { display: grid; } }
+.dock-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* menu admin: pindah halaman admin lewat pill kaca */
+.admin-tabs {
+  display: flex; gap: 6px; padding: 5px; margin: 0 0 16px; overflow-x: auto; scrollbar-width: none;
+  border-radius: 999px; background: rgba(255, 255, 255, .5);
+  border: 1px solid rgba(255, 255, 255, .7); box-shadow: 0 8px 22px rgba(23, 21, 75, .08);
+}
+.admin-tabs::-webkit-scrollbar { display: none; }
+.admin-tab {
+  flex: 1 0 auto; padding: 9px 16px; border-radius: 999px; text-align: center; white-space: nowrap;
+  font: 600 13px/1 var(--font-ui); color: var(--ink-muted, #4a4880);
+  transition: background .25s var(--dock-ease, ease), color .25s var(--dock-ease, ease);
+}
+.admin-tab:hover { background: rgba(255, 255, 255, .8); color: var(--ink-strong, #17154b); }
+.admin-tab.active { color: #fff; background: linear-gradient(135deg, #5a7cff, #4a35d0); box-shadow: 0 8px 18px -6px rgba(74, 53, 208, .6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dock, .dock-arch, .dock-ic, .dock-item { transition-duration: .001ms !important; }
+}

@@ -1,7 +1,7 @@
 /* ==========================================================================
    NEXUS CODE HUB — app.js
    Inti frontend: helper aman (XSS-safe), fetch envelope, toast/modal, shell
-   sidebar (collapse, search, ⌘K, tab mobile), tilt 3D, reveal, keyboard.
+   dock navigasi, tilt 3D, reveal, keyboard.
    Script klasik, tidak memakai inline script (CSP ketat).
    ========================================================================== */
 (function () {
@@ -348,98 +348,6 @@
     var shell = document.querySelector('.app-shell');
     if (!shell) return;
 
-    var collapse = document.getElementById('sidebar-collapse');
-    if (collapse) {
-      collapse.addEventListener('click', function () {
-        shell.classList.toggle('collapsed');
-        var isCollapsed = shell.classList.contains('collapsed');
-        collapse.setAttribute('aria-expanded', String(!isCollapsed));
-        collapse.setAttribute('aria-label', isCollapsed ? 'Buka sidebar' : 'Ciutkan sidebar');
-        try { localStorage.setItem('nexus-sidebar-collapsed', isCollapsed ? '1' : '0'); } catch (e) { /* noop */ }
-        window.setTimeout(function () { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); }, 320);
-      });
-      try {
-        var savedRail = localStorage.getItem('nexus-sidebar-collapsed');
-        var tablet = window.innerWidth >= 768 && window.innerWidth < 1024;
-        if (savedRail === '1' || (savedRail === null && tablet)) {
-          shell.classList.add('collapsed');
-          collapse.setAttribute('aria-expanded', 'false');
-          collapse.setAttribute('aria-label', 'Buka sidebar');
-        }
-      } catch (e) { /* noop */ }
-    }
-
-    var search = document.getElementById('sidebar-search');
-    if (search) {
-      search.addEventListener('input', function () {
-        var q = search.value.trim().toLowerCase();
-        var items = document.querySelectorAll('.gsb-item');
-        items.forEach(function (item) {
-          var label = (item.querySelector('.gsb-label') || item).textContent.toLowerCase();
-          item.style.display = !q || label.indexOf(q) !== -1 ? '' : 'none';
-        });
-      });
-      document.addEventListener('keydown', function (e) {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          if (window.NEXUS_SIDEBAR && window.NEXUS_SIDEBAR.expand(true)) return;
-          search.focus();
-          search.select();
-        }
-        if (e.key === 'Escape' && document.activeElement === search) {
-          search.value = '';
-          search.dispatchEvent(new Event('input'));
-          search.blur();
-        }
-      });
-    }
-
-    var addBtn = document.getElementById('section-add');
-    if (addBtn) {
-      addBtn.addEventListener('click', function () {
-        openModal({
-          title: 'Tambah pintasan',
-          body: '<div class="field"><label class="label" for="shortcut-name">Nama</label><input class="input" id="shortcut-name" placeholder="Misal: Monitoring" maxlength="32"></div>' +
-                '<div class="field"><label class="label" for="shortcut-url">URL</label><input class="input" id="shortcut-url" placeholder="/tools" maxlength="120"></div>' +
-                '<p class="hint">Pintasan disimpan lokal di browser ini.</p>',
-          footer: '<button type="button" class="btn btn-sm" id="shortcut-cancel">Batal</button><button type="button" class="btn btn-primary btn-sm" id="shortcut-save">Simpan</button>',
-          onClose: null
-        });
-        var cancel = document.getElementById('shortcut-cancel');
-        var save = document.getElementById('shortcut-save');
-        if (cancel) cancel.addEventListener('click', function () { var b = document.getElementById('modal-close'); if (b) b.click(); });
-        if (save) save.addEventListener('click', function () {
-          var name = (document.getElementById('shortcut-name') || {}).value || '';
-          var url = (document.getElementById('shortcut-url') || {}).value || '';
-          if (!name.trim() || !/^\/[a-zA-Z0-9/_?=&-]*$/.test(url.trim())) {
-            toastErr('Nama wajib diisi dan URL harus berupa path relatif (/...).');
-            return;
-          }
-          var group = document.getElementById('custom-nav-group');
-          if (group) {
-            var a = document.createElement('a');
-            a.className = 'gsb-item';
-            a.href = url.trim();
-            a.innerHTML = '<span class="gsb-ic"><span class="gsb-dot" style="--dot:#ff8fc7"></span></span><span class="gsb-label"></span>';
-            a.querySelector('.gsb-label').textContent = name.trim().slice(0, 32);
-            a.setAttribute('data-tip', name.trim().slice(0, 32));
-            group.appendChild(a);
-          }
-          var b = document.getElementById('modal-close');
-          if (b) b.click();
-          toastOk('Pintasan ditambahkan.');
-        });
-      });
-    }
-
-    var page = document.body.getAttribute('data-page') || '';
-    document.querySelectorAll('.gsb-item[data-nav]').forEach(function (item) {
-      if (item.getAttribute('data-nav') === page) {
-        item.classList.add('active');
-        item.setAttribute('aria-current', 'page');
-      }
-    });
-
     document.querySelectorAll('[data-tilt]').forEach(function (card) {
       card.addEventListener('pointermove', function (e) {
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -478,14 +386,6 @@
       var ok = await copyText(value);
       toast(ok ? 'Disalin ke clipboard.' : 'Gagal menyalin. Pilih teks lalu salin manual.', ok ? 'ok' : 'err');
     });
-
-    document.querySelectorAll('[data-pro-upgrade]').forEach(function (upgrade) { upgrade.addEventListener('click', function () {
-      openModal({
-        title: 'Upgrade ke Pro',
-        body: '<p class="card-sub">Paket Pro menaikkan kuota harian, batas file, dan prioritas antrean bot. Buat lisensi berbayar dari panel Lisensi setelah pembayaran dikonfigurasi.</p>',
-        footer: '<a class="btn btn-primary btn-sm" href="/admin/licenses">Buka Lisensi</a>'
-      });
-    }); });
 
     var profileMenu = document.getElementById('profile-menu');
     if (profileMenu) profileMenu.addEventListener('click', function () {

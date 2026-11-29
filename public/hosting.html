@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/sidebar.css">
+  <link rel="stylesheet" href="/css/dock.css">
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous" defer></script>
   <script src="/vendor/gsap.min.js" defer></script>
   <script src="/vendor/ScrollTrigger.min.js" defer></script>
@@ -27,76 +27,18 @@
   <a class="skip-link" href="#main">Lewati ke konten</a>
   <div class="ambient-bg" aria-hidden="true"><span class="cloud cloud-a"></span><span class="cloud cloud-b"></span></div>
   <div class="app-shell" id="app-shell">
-    
-  <aside class="gsb" id="sidebar" aria-label="Navigasi utama">
-    <div class="gsb-main">
-      <div class="gsb-head">
-        <a class="gsb-logo" id="sidebar-logo" href="/" data-tip="Buka sidebar" aria-label="NEXUS CODE HUB — Beranda"><svg class="gsb-plane" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M27.5 4.5 3.8 14.1l9.8 3.6 4.1 10.2 9.8-23.4Z" fill="currentColor"/><path d="M13.6 17.7 27.5 4.5 17.7 27.9" stroke="#bfdbfe" stroke-width="1.3" stroke-linejoin="round" opacity=".8"/></svg></a>
-        <div class="gsb-title">
-          <span class="gsb-name">NEXUS CODE HUB</span>
-          <span class="gsb-sub">toolkit • bot • api</span>
-        </div>
-        <button class="gsb-round gsb-collapse" id="sidebar-collapse" type="button" aria-expanded="true" aria-label="Ciutkan sidebar" title="Ciutkan sidebar"><svg class="gsb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-        <button class="gsb-round gsb-close" id="sidebar-close" type="button" aria-label="Tutup menu" title="Tutup menu"><svg class="gsb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      </div>
-      <label class="gsb-search" for="sidebar-search" data-tip="Cari menu">
-        <span class="gsb-ic"><svg class="gsb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></span>
-        <input id="sidebar-search" type="search" placeholder="Cari menu..." autocomplete="off" aria-label="Cari menu">
-        <kbd class="gsb-kbd">⌘K</kbd>
-      </label>
-      <nav class="gsb-nav" aria-label="Menu utama">
-        <div class="gsb-scroll">
-          <div class="gsb-group">
-            <a class="gsb-item" data-nav="home" data-tip="Beranda" href="/"><span class="gsb-ic"><svg class="gsb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="gsb-label">Beranda</span></a>
-            <a class="gsb-item" data-nav="tools" data-tip="Code Tools" href="/tools"><span class="gsb-ic"><svg class="gsb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2 2 0 0 0 2.8 2.8l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.8 2.8-2.8-.7-.7-2.8z"/></svg></span><span class="gsb-label">Code Tools</span><span class="gsb-badge">PRO</span></a>
-            <a class="gsb-item" data-nav="hosting" data-tip="Hosting &amp; Paste" href="/hosting"><span class="gsb-ic"><svg class="gsb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM3 3h18v4H3zM9 12h6v2H9z"/></svg></span><span class="gsb-label">Hosting &amp; Paste</span></a>
-          </div>
-          <div class="gsb-group" id="custom-nav-group"></div>
-          <div class="gsb-sec"><span class="gsb-sec-text">Bot &amp; API</span><button class="gsb-add" id="section-add" type="button" aria-label="Tambah pintasan" title="Tambah pintasan"><svg class="gsb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-          <div class="gsb-group">
-            <a class="gsb-item" data-nav="dashboard" data-tip="Dashboard" href="/admin"><span class="gsb-ic"><span class="gsb-dot" style="--dot:#22d3ee"></span></span><span class="gsb-label">Dashboard</span></a>
-            <a class="gsb-item" data-nav="users" data-tip="User" href="/admin/users"><span class="gsb-ic"><span class="gsb-dot" style="--dot:#8b7cf6"></span></span><span class="gsb-label">User</span></a>
-            <a class="gsb-item" data-nav="licenses" data-tip="Lisensi" href="/admin/licenses"><span class="gsb-ic"><span class="gsb-dot" style="--dot:#ffd75e"></span></span><span class="gsb-label">Lisensi</span></a>
-            <a class="gsb-item" data-nav="broadcast" data-tip="Broadcast" href="/admin/broadcast"><span class="gsb-ic"><span class="gsb-dot" style="--dot:#ff8fc7"></span></span><span class="gsb-label">Broadcast</span></a>
-            <a class="gsb-item" data-nav="logs" data-tip="Log &amp; Monitoring" href="/admin/logs"><span class="gsb-ic"><span class="gsb-dot" style="--dot:#ef4d6a"></span></span><span class="gsb-label">Log &amp; Monitoring</span></a>
-            <a class="gsb-item" data-nav="docs" data-tip="Dokumentasi API" href="/docs"><span class="gsb-ic"><span class="gsb-dot" style="--dot:#a3e635"></span></span><span class="gsb-label">Dokumentasi API</span></a>
-          </div>
-        </div>
-      </nav>
-      <div class="gsb-foot">
-        <div class="gsb-pro">
-          <button class="gsb-ring" type="button" data-pro-upgrade data-tip="Go Pro" aria-label="Upgrade ke Pro"><svg class="gsb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5 8 12l4-6.5 4 6.5 4.5-3.5-1.8 10H5.3z"/></svg></button>
-          <span class="gsb-pro-copy"><strong>Go Pro</strong><small>Fitur penuh</small></span>
-          <button class="gsb-up" type="button" data-pro-upgrade>Upgrade</button>
-        </div>
-        <div class="gsb-me">
-          <span class="gsb-av" aria-hidden="true">NX<i class="gsb-live"></i></span>
-          <span class="gsb-me-copy"><span class="gsb-me-name" id="profile-name">Owner</span><span class="gsb-me-sub">Online</span></span>
-          <button class="gsb-more" id="profile-menu" type="button" aria-label="Keluar" title="Keluar" data-tip="Keluar"><svg class="gsb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5v16h6M14 8l4 4-4 4M9 12h9"/></svg></button>
-        </div>
-      </div>
-    </div>
-    <div class="gsb-tab" aria-hidden="true">
-      <span class="gsb-tab-ic" id="gsb-tab-ic"></span>
-      <span class="gsb-tab-label" id="gsb-tab-label"></span>
-    </div>
-  </aside>
     <div class="main-column">
       <main class="content-panel" id="main" tabindex="-1">
         <div class="content-inner">
           <div class="topbar">
-    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false">
-      <svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
     <div class="topbar-title"><span class="topbar-kicker">NEXUS CODE HUB</span><strong><b>NEXUS</b> / <span>Hosting &amp; Paste</span></strong></div>
     <div class="spacer"></div>
     <div class="topbar-actions">
-      <button class="icon-btn" id="quick-search" type="button" aria-label="Cari menu" data-tip="Cari menu" title="Cari menu"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></button>
       <a class="btn btn-sm btn-ghost" href="/tools">Code Tools</a>
       <a class="sec-chip" id="sec-chip" href="/admin/logs" aria-label="Buka monitoring" data-tip="Status sistem"><span class="sec-dot"></span><span>Lokal</span></a>
       <button class="icon-btn" id="theme-btn" type="button" aria-label="Ganti aksen" data-tip="Ganti aksen" title="Ganti aksen"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 14 9l5.8 2-5.8 2-2 5.8-2-5.8-5.8-2L10 9l2-5.8Z"/><path d="m18.8 16.5.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5Z"/></svg></button>
       <a class="icon-btn" id="top-settings-btn" href="/admin" aria-label="Pengaturan admin" data-tip="Pengaturan" title="Pengaturan"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 13h8M8 17h6"/></svg></a>
-      <div class="avatar top-avatar" aria-hidden="true">NX</div>
+      <button class="avatar top-avatar" id="profile-menu" type="button" aria-label="Akun — keluar" title="Akun — keluar">NX<span class="dock-sr" id="profile-name">Owner</span></button>
     </div>
   </div>
   <div class="page-head"><span class="kicker">Berbagi kode</span><h1>Hosting &amp; Paste</h1><p>Bagikan snippet dengan link cantik, raw link, QR, dan perlindungan password.</p></div>
@@ -132,13 +74,9 @@
       </main>
     </div>
   </div>
-  <div class="gsb-scrim" id="sidebar-scrim" hidden></div>
-  <nav class="bottom-nav" aria-label="Navigasi cepat">
-    <a class="bottom-item" data-nav="home" href="/"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><small>Beranda</small></a>
-    <a class="bottom-item" data-nav="tools" href="/tools"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2 2 0 0 0 2.8 2.8l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.8 2.8-2.8-.7-.7-2.8z"/></svg><small>Tools</small></a>
-    <a class="bottom-item active" data-nav="hosting" href="/hosting"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM3 3h18v4H3zM9 12h6v2H9z"/></svg><small>Hosting</small></a>
-    <a class="bottom-item" data-nav="dashboard" href="/admin"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 8h6V4h-6z"/></svg><small>Admin</small></a>
-    <a class="bottom-item" data-nav="docs" href="/docs"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 13h8M8 17h6"/></svg><small>Docs</small></a>
+  <nav class="dock" id="dock" aria-label="Navigasi utama" data-index="2" style="--i:2">
+    <span class="dock-arch" aria-hidden="true"><svg viewBox="0 0 100 64" preserveAspectRatio="none"><path d="M0 63C17 63 20 5 50 5S83 63 100 63"/></svg></span>
+    <a class="dock-item" data-nav="home" href="/"><svg class="dock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><small>Beranda</small></a><a class="dock-item" data-nav="tools" href="/tools"><svg class="dock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2 2 0 0 0 2.8 2.8l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.8 2.8-2.8-.7-.7-2.8z"/></svg><small>Tools</small></a><a class="dock-item active" data-nav="hosting" href="/hosting" aria-current="page"><svg class="dock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM3 3h18v4H3zM9 12h6v2H9z"/></svg><small>Hosting</small></a><a class="dock-item" data-nav="dashboard" href="/admin"><svg class="dock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 8h6V4h-6z"/></svg><small>Admin</small></a><a class="dock-item" data-nav="docs" href="/docs"><svg class="dock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 13h8M8 17h6"/></svg><small>Docs</small></a>
   </nav>
   <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
   <div id="modal-root"></div>
