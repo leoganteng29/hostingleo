@@ -184,7 +184,7 @@ module.exports = apiHandler(
       }
     } catch (error) {
       const message = error instanceof HttpError ? error.message : 'Terjadi kesalahan saat memproses pesan.';
-      reply = `❌ ${message}`;
+      reply = `[GAGAL] ${message}`;
       await logEvent({
         level: error instanceof HttpError ? 'warn' : 'error',
         event: 'wa.process.error',

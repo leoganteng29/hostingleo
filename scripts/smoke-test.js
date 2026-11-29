@@ -50,10 +50,10 @@ async function main() {
   assert.ok(Array.isArray(docs.endpoints));
   assert.ok(docs.endpoints.length >= 5);
 
-  console.log('✅ Semua smoke test lulus.');
+  console.log('Semua smoke test lulus.');
 }
 
 main().then(() => process.exit(0)).catch((error) => {
-  console.error('❌ Smoke test gagal:', error);
+  console.error('[GAGAL] Smoke test gagal:', error);
   process.exit(1);
 });

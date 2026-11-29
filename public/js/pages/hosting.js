@@ -23,14 +23,14 @@
     var box = $('paste-history');
     var items = readHistory();
     if (!items.length) {
-      box.innerHTML = '<div class="empty"><div class="empty-icon">≡</div>Riwayat kosong.</div>';
+      box.innerHTML = '<div class="empty"><div class="empty-icon">' + N.icon('history', 'ui-ico') + '</div>Riwayat kosong.</div>';
       return;
     }
     box.innerHTML = '';
     items.forEach(function (item) {
       var row = document.createElement('div');
       row.className = 'paste-item';
-      row.innerHTML = '<span class="pi-icon">▤</span><span class="pi-main"><b></b><span></span></span>';
+      row.innerHTML = '<span class="pi-icon">' + N.icon('fileText', 'ui-ico') + '</span><span class="pi-main"><b></b><span></span></span>';
       row.querySelector('b').textContent = item.filename || 'snippet.txt';
       row.querySelector('span span').textContent = N.formatDate(item.createdAt) + ' • ' + (item.expiryLabel || item.expiry);
       var open = document.createElement('a');

@@ -59,9 +59,9 @@ nexus-code-hub/
 ├── scripts/
 │   ├── build-pages.js      # generator HTML (jalankan setelah ubah layout)
 │   ├── dev-server.js       # server lokal mirip routing Vercel + CSP
-│   ├── check.js            # static check → check-report.json
+│   ├── check.js            # static check -> check-report.json
 │   ├── smoke-test.js       # unit smoke test
-│   ├── integration-test.js # flow test terhadap dev server → integration-report.json
+│   ├── integration-test.js # flow test terhadap dev server -> integration-report.json
 │   └── hash-password.js    # generator hash scrypt
 ├── .env.example
 ├── vercel.json
@@ -143,7 +143,7 @@ npm run integration
 
 1. Import repository ke Vercel.
 2. **Framework Preset:** Other. **Build Command:** kosong. **Install Command:** `npm install`.
-3. **Output Directory:** `public` (wajib, agar rewrite `/tools → /tools.html` dan aset `/css/style.css` resolve dengan benar).
+3. **Output Directory:** `public` (wajib, agar rewrite `/tools -> /tools.html` dan aset `/css/style.css` resolve dengan benar).
 4. Isi semua Environment Variables di `.env.example` yang bukan placeholder. Minimum produksi:
 
 ```env

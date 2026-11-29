@@ -358,7 +358,7 @@ function createServer() {
       }
     } finally {
       if (process.env.NEXUS_DEV_LOG === '1') {
-        console.log(`${req.method} ${url.pathname} → ${res.statusCode} (${Date.now() - started}ms)`);
+        console.log(`${req.method} ${url.pathname} -> ${res.statusCode} (${Date.now() - started}ms)`);
       }
     }
   });

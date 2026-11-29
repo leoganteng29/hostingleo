@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-28T13:06:32.540Z",
+  "generatedAt": "2026-11-29T03:10:38.161Z",
   "baseUrl": "http://127.0.0.1:3000",
   "summary": {
     "checks": 63,
-    "errors": 0
+    "errors": 31
   },
   "results": [
     {
@@ -39,7 +39,7 @@
     {
       "name": "GET /login",
       "ok": true,
-      "detail": "200, 3319 byte"
+      "detail": "200, 5730 byte"
     },
     {
       "name": "GET /p/contoh",
@@ -93,18 +93,18 @@
     },
     {
       "name": "POST /api/auth/login (benar)",
-      "ok": true,
-      "detail": "200 ok:true"
+      "ok": false,
+      "detail": "401 {\"ok\":false,\"data\":null,\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"Username atau password salah.\",\"requestId\":\"cad2756a-7299-45f8-b894-5277012c0272\"}}"
     },
     {
       "name": "cookie httpOnly nexus_session",
-      "ok": true,
-      "detail": "nexus_session"
+      "ok": false,
+      "detail": ""
     },
     {
       "name": "GET /api/auth/session",
-      "ok": true,
-      "detail": "200 ok:true"
+      "ok": false,
+      "detail": "401 {\"ok\":false,\"data\":null,\"error\":{\"code\":\"UNAUTHORIZED\",\"message\":\"Belum login.\",\"requestId\":\"5140ce3f-2beb-4605-8b7b-2ef06615552f\"}}"
     },
     {
       "name": "CSRF guard admin",
@@ -113,43 +113,43 @@
     },
     {
       "name": "GET /api/admin/stats",
-      "ok": true,
-      "detail": "200 ok:true"
+      "ok": false,
+      "detail": "401 {\"ok\":false,\"data\":null,\"error\":{\"code\":\"UNAUTHORIZED\",\"message\":\"Sesi tidak valid atau sudah berakhir. Silakan login.\",\"requestId\":\"08137511-2a73-4be9-a216-715"
     },
     {
       "name": "field dashboard real",
-      "ok": true,
-      "detail": "11 field"
+      "ok": false,
+      "detail": "0 field"
     },
     {
       "name": "GET /api/admin/users",
-      "ok": true,
-      "detail": "200 ok:true"
+      "ok": false,
+      "detail": "401 {\"ok\":false,\"data\":null,\"error\":{\"code\":\"UNAUTHORIZED\",\"message\":\"Sesi tidak valid atau sudah berakhir. Silakan login.\",\"requestId\":\"5fae16cb-2b13-4d0d-8eac-523"
     },
     {
       "name": "POST /api/admin/users",
-      "ok": true,
-      "detail": "201 ok:true"
+      "ok": false,
+      "detail": "401 {\"ok\":false,\"data\":null,\"error\":{\"code\":\"UNAUTHORIZED\",\"message\":\"Sesi tidak valid atau sudah berakhir. Silakan login.\",\"requestId\":\"9b3ab92a-a7f8-44da-94fa-c03"
     },
     {
       "name": "GET /api/admin/licenses",
-      "ok": true,
-      "detail": "200 ok:true"
+      "ok": false,
+      "detail": "401 {\"ok\":false,\"data\":null,\"error\":{\"code\":\"UNAUTHORIZED\",\"message\":\"Sesi tidak valid atau sudah berakhir. Silakan login.\",\"requestId\":\"fbff25ae-5d61-4fba-8d0f-a00"
     },
     {
       "name": "POST /api/admin/licenses",
-      "ok": true,
-      "detail": "201 ok:true"
+      "ok": false,
+      "detail": "401 {\"ok\":false,\"data\":null,\"error\":{\"code\":\"UNAUTHORIZED\",\"message\":\"Sesi tidak valid atau sudah berakhir. Silakan login.\",\"requestId\":\"173c0b14-ab30-4444-8462-94e"
     },
     {
       "name": "api key dibuat",
-      "ok": true,
-      "detail": "nx_live_vjq_…"
+      "ok": false,
+      "detail": "…"
     },
     {
       "name": "webhook Telegram /link",
-      "ok": true,
-      "detail": "200 ok:true"
+      "ok": false,
+      "detail": "503 {\"ok\":false,\"data\":null,\"error\":{\"code\":\"CONFIG_ERROR\",\"message\":\"TELEGRAM_WEBHOOK_SECRET belum diisi.\",\"details\":{\"variable\":\"TELEGRAM_WEBHOOK_SECRET\"},\"reques"
     },
     {
       "name": "POST /api/v1/hash tanpa key",
@@ -158,53 +158,53 @@
     },
     {
       "name": "POST /api/v1/hash",
-      "ok": true,
-      "detail": "200 ok:true"
+      "ok": false,
+      "detail": "401 {\"ok\":false,\"data\":null,\"error\":{\"code\":\"INVALID_API_KEY\",\"message\":\"API key tidak valid.\",\"requestId\":\"b30b8b9d-6545-477c-91b6-136bbd211e2c\"}}"
     },
     {
       "name": "sha256 hex valid",
-      "ok": true,
-      "detail": "f5cfcb570b7edac2…"
+      "ok": false,
+      "detail": "undefined…"
     },
     {
       "name": "POST /api/v1/obfuscate",
-      "ok": true,
-      "detail": "200 ok:true"
+      "ok": false,
+      "detail": "401 {\"ok\":false,\"data\":null,\"error\":{\"code\":\"INVALID_API_KEY\",\"message\":\"API key tidak valid.\",\"requestId\":\"331daed5-2ea9-4b43-887a-f623ae0a0a83\"}}"
     },
     {
       "name": "output obfuscate",
-      "ok": true,
-      "detail": "2985 byte"
+      "ok": false,
+      "detail": "0 byte"
     },
     {
       "name": "POST /api/v1/minify",
-      "ok": true,
-      "detail": "200 ok:true"
+      "ok": false,
+      "detail": "401 {\"ok\":false,\"data\":null,\"error\":{\"code\":\"INVALID_API_KEY\",\"message\":\"API key tidak valid.\",\"requestId\":\"4911e55d-d163-4ea4-a73d-8d87a2e6ea49\"}}"
     },
     {
       "name": "output minify",
-      "ok": true,
-      "detail": "function tambah(n,t){return n+t}"
+      "ok": false,
+      "detail": ""
     },
     {
       "name": "POST /api/v1/encrypt",
-      "ok": true,
-      "detail": "200 ok:true"
+      "ok": false,
+      "detail": "401 {\"ok\":false,\"data\":null,\"error\":{\"code\":\"INVALID_API_KEY\",\"message\":\"API key tidak valid.\",\"requestId\":\"bcf701cc-3f65-4f66-a40d-a45a09a1cc37\"}}"
     },
     {
       "name": "AES-256-GCM payload",
-      "ok": true,
-      "detail": "310000 iterasi"
+      "ok": false,
+      "detail": "undefined iterasi"
     },
     {
       "name": "POST /api/v1/paste",
-      "ok": true,
-      "detail": "200 ok:true"
+      "ok": false,
+      "detail": "401 {\"ok\":false,\"data\":null,\"error\":{\"code\":\"INVALID_API_KEY\",\"message\":\"API key tidak valid.\",\"requestId\":\"d423f03a-4960-4d97-b3cf-be1361c16f9e\"}}"
     },
     {
       "name": "paste dari API menghasilkan id",
-      "ok": true,
-      "detail": "bez8FxGqcwk"
+      "ok": false,
+      "detail": ""
     },
     {
       "name": "POST /api/tools/process",
@@ -224,7 +224,7 @@
     {
       "name": "paste id & url",
       "ok": true,
-      "detail": "yrj5pnWKWjo https://fair-maps-notice.loca.lt/p/yrj5pnWKWjo"
+      "detail": "QXcES0BYFNE http://localhost:3000/p/QXcES0BYFNE"
     },
     {
       "name": "GET /api/paste/:id",
@@ -263,53 +263,53 @@
     },
     {
       "name": "GET /api/admin/broadcast",
-      "ok": true,
-      "detail": "200 ok:true"
+      "ok": false,
+      "detail": "401 {\"ok\":false,\"data\":null,\"error\":{\"code\":\"UNAUTHORIZED\",\"message\":\"Sesi tidak valid atau sudah berakhir. Silakan login.\",\"requestId\":\"e96de883-e7a9-47b3-8089-a21"
     },
     {
       "name": "POST /api/admin/broadcast",
-      "ok": true,
-      "detail": "201 ok:true"
+      "ok": false,
+      "detail": "401 {\"ok\":false,\"data\":null,\"error\":{\"code\":\"UNAUTHORIZED\",\"message\":\"Sesi tidak valid atau sudah berakhir. Silakan login.\",\"requestId\":\"d473efd5-5589-4e34-90ad-b7b"
     },
     {
       "name": "GET /api/admin/logs",
-      "ok": true,
-      "detail": "200 ok:true"
+      "ok": false,
+      "detail": "401 {\"ok\":false,\"data\":null,\"error\":{\"code\":\"UNAUTHORIZED\",\"message\":\"Sesi tidak valid atau sudah berakhir. Silakan login.\",\"requestId\":\"6326dc37-7936-4071-8b28-24c"
     },
     {
       "name": "log admin terisi",
-      "ok": true,
-      "detail": "100 entri"
+      "ok": false,
+      "detail": "0 entri"
     },
     {
       "name": "GET /api/admin/telegram",
-      "ok": true,
-      "detail": "200 ok:true"
+      "ok": false,
+      "detail": "401 {\"ok\":false,\"data\":null,\"error\":{\"code\":\"UNAUTHORIZED\",\"message\":\"Sesi tidak valid atau sudah berakhir. Silakan login.\",\"requestId\":\"0b7da92e-f79b-40db-b8a3-81b"
     },
     {
       "name": "webhook Telegram tanpa secret",
-      "ok": true,
-      "detail": "401 INVALID_WEBHOOK_SECRET"
+      "ok": false,
+      "detail": "503 CONFIG_ERROR"
     },
     {
       "name": "webhook Telegram secret valid",
-      "ok": true,
-      "detail": "200 ok:true"
+      "ok": false,
+      "detail": "503 {\"ok\":false,\"data\":null,\"error\":{\"code\":\"CONFIG_ERROR\",\"message\":\"TELEGRAM_WEBHOOK_SECRET belum diisi.\",\"details\":{\"variable\":\"TELEGRAM_WEBHOOK_SECRET\"},\"reques"
     },
     {
       "name": "webhook WhatsApp tanpa secret",
-      "ok": true,
-      "detail": "401 INVALID_WA_SECRET"
+      "ok": false,
+      "detail": "503 CONFIG_ERROR"
     },
     {
       "name": "webhook WhatsApp secret valid",
-      "ok": true,
-      "detail": "200 ok:true"
+      "ok": false,
+      "detail": "503 {\"ok\":false,\"data\":null,\"error\":{\"code\":\"CONFIG_ERROR\",\"message\":\"Environment variable WA_WEBHOOK_SECRET belum diisi.\",\"details\":{\"variable\":\"WA_WEBHOOK_SECRET\""
     },
     {
       "name": "balasan WA /help",
-      "ok": true,
-      "detail": "NEXUS WA GATEWAY"
+      "ok": false,
+      "detail": ""
     },
     {
       "name": "POST /api/auth/logout",

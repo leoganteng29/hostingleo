@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#7657ff">
   <meta name="description" content="Masuk ke panel admin NEXUS CODE HUB dengan sesi JWT httpOnly.">
   <meta name="robots" content="index,follow">
   <title>Login Admin — NEXUS CODE HUB</title>
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/dock.css">
+  <link rel="stylesheet" href="/css/sidebar.css">
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous" defer></script>
   <script src="/vendor/gsap.min.js" defer></script>
   <script src="/vendor/ScrollTrigger.min.js" defer></script>
@@ -29,14 +29,14 @@
   <main class="auth-main" id="main" tabindex="-1">
     <div class="auth-wrap auth-gate">
     <div class="auth-card">
-      <div class="auth-brand"><div class="auth-mark" aria-hidden="true"><svg class="plane-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M27.5 4.5 3.8 14.1l9.8 3.6 4.1 10.2 9.8-23.4Z" fill="currentColor"/><path d="M13.6 17.7 27.5 4.5 17.7 27.9" stroke="#bfdbfe" stroke-width="1.3" stroke-linejoin="round" opacity=".8"/></svg></div><strong>NEXUS CODE HUB</strong><small>secure admin gateway</small></div>
+      <div class="auth-brand"><div class="auth-mark" aria-hidden="true"><svg class="plane-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M27.5 4.5 3.8 14.1l9.8 3.6 4.1 10.2 9.8-23.4Z" fill="currentColor"/><path d="M13.6 17.7 27.5 4.5 17.7 27.9" stroke="#c4b5fd" stroke-width="1.3" stroke-linejoin="round" opacity=".8"/></svg></div><strong>NEXUS CODE HUB</strong><small>secure admin gateway</small></div>
       <h1 class="auth-title">Selamat datang kembali</h1>
       <p class="auth-sub">Masuk untuk mengelola user, lisensi, bot, dan monitoring.</p>
       <form class="auth-form" id="login-form" novalidate>
         <div class="auth-field"><span>Username</span><input id="login-username" name="username" autocomplete="username" maxlength="64" required placeholder="owner"></div>
         <div class="auth-field"><span>Password</span><input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required placeholder="••••••••••"></div>
-        <div class="row between"><label class="checkline"><input type="checkbox" id="login-show"> Tampilkan password</label><span class="small">5x salah → kunci 15 menit</span></div>
-        <button class="auth-go" type="submit" id="login-submit">Masuk ke dashboard →</button>
+        <div class="row between"><label class="checkline"><input type="checkbox" id="login-show"> Tampilkan password</label><span class="small">5x salah akan mengunci selama 15 menit</span></div>
+        <button class="auth-go" type="submit" id="login-submit">Masuk ke dashboard <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></button>
       </form>
       <p class="auth-alt">Sesi disimpan dalam cookie httpOnly berbasis JWT. Tidak ada password hardcode.</p>
     </div>

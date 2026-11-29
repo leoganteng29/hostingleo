@@ -122,8 +122,8 @@
       var out = $(prefix + '-output');
       out.textContent = data.code || '';
       var meta = $(prefix + '-meta');
-      if (meta) meta.textContent = lang + ' • ' + N.formatBytes(data.inputBytes) + ' → ' + N.formatBytes(data.outputBytes) + ' • ' + data.durationMs + ' ms';
-      if (status) status.textContent = 'Selesai ✓';
+      if (meta) meta.textContent = lang + ' • ' + N.formatBytes(data.inputBytes) + ' / ' + N.formatBytes(data.outputBytes) + ' • ' + data.durationMs + ' ms';
+      if (status) status.textContent = 'Selesai';
       N.toastOk('Proses selesai dalam ' + data.durationMs + ' ms.');
     } catch (e) {
       if (status) status.textContent = 'Gagal';
@@ -153,7 +153,7 @@
     N.apiFetch('/api/tools/process', { method: 'POST', body: { action: mode, language: lang, code: code } })
       .then(function (data) {
         $('fmt-output').textContent = data.code || '';
-        $('fmt-meta').textContent = lang + ' • ' + mode + ' • ' + N.formatBytes(data.inputBytes) + ' → ' + N.formatBytes(data.outputBytes);
+        $('fmt-meta').textContent = lang + ' • ' + mode + ' • ' + N.formatBytes(data.inputBytes) + ' / ' + N.formatBytes(data.outputBytes);
         N.toastOk('Selesai.');
       })
       .catch(function (e) { N.toastErr(N.apiErrorMessage(e)); });
@@ -272,7 +272,7 @@
     });
   }
 
-  /* --------------------------- file ↔ base64 / ZIP -------------------------- */
+  /* --------------------------- file / base64 / ZIP --------------------------- */
   var CRC_TABLE = (function () {
     var t = new Uint32Array(256);
     for (var n = 0; n < 256; n++) {
@@ -442,7 +442,7 @@
         items.slice(0, 60).forEach(function (item) {
           var row = document.createElement('div');
           row.className = 'paste-item';
-          row.innerHTML = '<span class="pi-icon">▤</span><span class="pi-main"><b></b><span>' + N.formatBytes(item.bytes.length) + '</span></span>';
+          row.innerHTML = '<span class="pi-icon">' + N.icon('fileText', 'ui-ico') + '</span><span class="pi-main"><b></b><span>' + N.formatBytes(item.bytes.length) + '</span></span>';
           row.querySelector('b').textContent = item.name;
           var btn = document.createElement('button');
           btn.type = 'button';
@@ -480,7 +480,7 @@
     }
     while (i2 < n) { rows += row('del', '- ' + N.escapeHtml(A[i2]), i2 + 1, ''); i2++; }
     while (j2 < m) { rows += row('add', '+ ' + N.escapeHtml(B[j2]), '', j2 + 1); j2++; }
-    return rows || '<tr><td class="ln">✓</td><td>Kedua versi identik.</td></tr>';
+    return rows || '<tr><td class="ln">' + (N.icon ? N.icon('check', 'ui-ico') : '') + '</td><td>Kedua versi identik.</td></tr>';
     function row(cls, text, lnA, lnB) {
       return '<tr class="' + cls + '"><td class="ln">' + (lnA || lnB || '·') + '</td><td>' + text + '</td></tr>';
     }

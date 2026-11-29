@@ -976,7 +976,7 @@ body::before {
 .profile, .side-profile { display: flex; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.3); }
 .avatar, .avatar-mini {
   width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto;
-  font-size: 11px; font-weight: 700; color: #fff; background: linear-gradient(140deg,#60a5fa,#1e40af);
+  font-size: 11px; font-weight: 700; color: #fff; background: linear-gradient(140deg,#a78bfa,#5145d9);
   border: 2px solid rgba(255,255,255,.7); box-shadow: 0 6px 16px rgba(37,99,235,.24);
 }
 .profile-meta, .profile-copy { min-width: 0; flex: 1; display: grid; line-height: 1.2; }
@@ -1309,6 +1309,31 @@ body::before {
 .game-tile strong { font-size: 13px; display: block; color: var(--ink); }
 .game-tile small { font-size: 11px; color: var(--ink-muted); }
 .app-ico, .bi { width: 18px; height: 18px; display: block; flex: none; }
+
+/* Ikon aplikasi modern: SVG outline konsisten, tanpa emoji/glyph web. */
+.ui-ico { width: 20px; height: 20px; display: block; flex: none; }
+.feature-icon .ui-ico,
+.dz-icon .ui-ico,
+.empty-icon .ui-ico,
+.paste-item .pi-icon .ui-ico { width: 22px; height: 22px; }
+.stat-icon .ui-ico,
+.insight-icon .ui-ico { width: 18px; height: 18px; }
+.toast-icon .ui-ico,
+.splash-arrow .ui-ico { width: 16px; height: 16px; }
+.kicker .ui-ico,
+.link .ui-ico,
+.btn .ui-ico,
+.scroll-hint .ui-ico,
+.ln .ui-ico { width: 14px; height: 14px; display: inline-block; vertical-align: -2px; }
+.kicker .ui-ico { margin-right: 5px; }
+.link .ui-ico { margin-left: 2px; }
+.btn .ui-ico { margin-left: 5px; vertical-align: -3px; }
+.scroll-hint .ui-ico { margin-right: 6px; vertical-align: -3px; }
+.mini-ring {
+  width: 14px; height: 14px; display: block; border-radius: 50%;
+  border: 2px solid rgba(118,87,255,.18); border-top-color: var(--purple);
+  animation: spin .8s linear infinite;
+}
 .plane-mark { width: 25px; height: 25px; display: block; }
 .auth-mark .plane-mark { width: 31px; height: 31px; }
 .brand-mark .plane-mark { filter: drop-shadow(0 3px 6px rgba(30,64,175,.28)); }
@@ -1346,7 +1371,7 @@ body.splash-active { overflow: hidden; }
 .splash {
   position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; overflow: auto;
   padding: 24px; text-align: center; color: #fff;
-  background: linear-gradient(180deg,#60a5fa 0%,#3b82f6 38%,#1e40af 100%);
+  background: linear-gradient(180deg,#a78bfa 0%,#7657ff 38%,#4338ca 100%);
   background-size: 160% 160%; animation: landBg 16s ease-in-out infinite alternate;
 }
 .splash-leaving { opacity: 0; transform: scale(1.03); transition: opacity .38s var(--ease), transform .38s var(--ease); }
@@ -1376,11 +1401,11 @@ body.splash-active { overflow: hidden; }
 .splash-sub { font-size: clamp(17px,2.2vw,20px); font-weight: 600; letter-spacing: .04em; color: #fff; text-shadow: 0 2px 14px rgba(15,39,71,.3); }
 .splash-cta {
   position: relative; overflow: hidden; margin-top: 18px; min-height: 52px; padding: 0 32px;
-  background: #fff; color: #1e40af; border-color: #fff; font-size: 15px; font-weight: 600;
+  background: #fff; color: #5145d9; border-color: #fff; font-size: 15px; font-weight: 600;
   box-shadow: 0 12px 28px rgba(15,39,71,.22); animation: ctaPulse 2.6s 3.4s ease-out infinite;
 }
-.splash-cta::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(105deg,transparent,rgba(191,219,254,.85),transparent); transform: skewX(-20deg); animation: ctaShine 3.4s 3.8s ease-in-out infinite; pointer-events: none; }
-.splash-cta:hover { background: #eff6ff; color: #1e40af; transform: translateY(-2px) scale(1.02); box-shadow: 0 18px 36px rgba(15,39,71,.3); }
+.splash-cta::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(105deg,transparent,rgba(196,181,253,.85),transparent); transform: skewX(-20deg); animation: ctaShine 3.4s 3.8s ease-in-out infinite; pointer-events: none; }
+.splash-cta:hover { background: #f3f0ff; color: #4338ca; transform: translateY(-2px) scale(1.02); box-shadow: 0 18px 36px rgba(15,39,71,.3); }
 .splash-plane { width: 17px; height: 17px; }
 .splash-arrow { margin-left: 4px; }
 .splash-hint { color: rgba(255,255,255,.62); font-size: 11px; margin-top: 9px; }
@@ -1460,6 +1485,9 @@ body.splash-active { overflow: hidden; }
   .stat-strip { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .game-layout, .music-layout { grid-template-columns: 1fr; }
 }
+/* Dock bawah hanya dipakai pada layar kecil; versi V5 dipakai di bawah */
+.bottom-nav { display: none; }
+
 @media (max-width: 767px) {
   .app-shell, .app-shell.collapsed { display: block; width: 100%; min-height: 100vh; margin: 0; padding: 12px 12px calc(78px + env(safe-area-inset-bottom)); }
   .sidebar {
@@ -1483,15 +1511,43 @@ body.splash-active { overflow: hidden; }
   .topbar-actions .btn { padding: 0 12px; }
   .top-avatar { display: none; }
   #theme-btn, #top-settings-btn { display: none; }
+  /* Glassy Navigation Tabs V5 — floating dock, palet ungu/cyan NEXUS (tanpa tombol Add) */
   .bottom-nav {
-    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-    padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(81,69,217,.14);
-    background: rgba(255,255,255,.92); backdrop-filter: blur(14px); justify-content: space-around;
+    --gnt-ink: #ffffff;
+    --gnt-dim: rgba(255,255,255,.62);
+    --gnt-hot: #a675ff;
+    display: flex; position: fixed; z-index: 45;
+    left: 12px; right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: auto; max-width: 480px; margin: 0 auto;
+    height: 68px; padding: 0 8px;
+    align-items: center; justify-content: space-between;
+    border-radius: 50px;
+    color: var(--gnt-ink);
+    background: linear-gradient(115deg, rgba(167,139,250,.24), rgba(255,255,255,.05) 42%, rgba(22,200,200,.16)), rgba(10,12,34,.82);
+    border: 1px solid rgba(167,139,250,.34);
+    box-shadow: 0 30px 70px -34px rgba(5,8,23,.8), 0 10px 24px -14px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(167,139,250,.18);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
   }
-  .bottom-item { display: grid; justify-items: center; gap: 2px; padding: 5px 10px; border-radius: 20px; color: var(--ink-muted); min-width: 56px; }
-  .bottom-item span, .bottom-item svg { width: 19px; height: 19px; display: block; margin: 0 auto; }
-  .bottom-item small { font-size: 10px; font-weight: 600; }
-  .bottom-item.active { color: var(--purple); background: rgba(81,69,217,.09); }
+  .bottom-item {
+    position: relative; flex: 1 1 0; min-width: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    height: 100%; padding: 0 4px; border-radius: 999px;
+    color: var(--gnt-dim); text-shadow: 0 1px 2px rgba(0,0,0,.4);
+    transition: color .3s var(--ease), background .3s var(--ease), box-shadow .3s var(--ease), transform .3s var(--ease);
+  }
+  .bottom-item span, .bottom-item svg { width: 20px; height: 20px; display: block; margin: 0 auto; }
+  .bottom-item svg { filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); transition: filter .3s var(--ease), transform .3s var(--ease); }
+  .bottom-item small { font-size: 10.5px; font-weight: 600; letter-spacing: .3px; line-height: 1; }
+  .bottom-item:hover { transform: translateY(-1px); color: var(--gnt-ink); }
+  /* pill aktif mengikung palet ungu/cyan NEXUS, bayangan tipis */
+  .bottom-item.active {
+    color: var(--gnt-ink);
+    background: linear-gradient(180deg, rgba(139,124,246,.52), rgba(81,69,217,.34));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 10px 20px -12px rgba(5,8,23,.8);
+  }
+  .bottom-item.active svg { color: #a675ff; transform: translateY(-1px); filter: drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
   .grid-2, .grid-3, .grid-4, .diff-side, .io-grid, .preview-split { grid-template-columns: 1fr; }
   .stat-strip { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
   .stat { padding: 13px; }

@@ -25,7 +25,27 @@ const ICONS = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   arrowRight: '<path d="M5 12h14M14 7l5 5-5 5"/>',
   sparkle: '<path d="M12 3.2 14 9l5.8 2-5.8 2-2 5.8-2-5.8-5.8-2L10 9l2-5.8Z"/><path d="m18.8 16.5.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5Z"/>',
-  chevron: '<path d="m9 6 6 6-6 6"/>'
+  chevron: '<path d="m9 6 6 6-6 6"/>',
+  chevronLeft: '<path d="m15 6-6 6 6 6"/>',
+  crown: '<path d="M3.5 8.5 8 12l4-6.5 4 6.5 4.5-3.5-1.8 10H5.3z"/>',
+  arrowDown: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+  upload: '<path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',
+  lock: '<rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  link: '<path d="M10.5 13.5a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 0 0-5.7-5.7l-1.3 1.3M13.5 10.5a4 4 0 0 0-5.7 0L5.5 12.8a4 4 0 0 0 5.7 5.7l1.3-1.3"/>',
+  columns: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M6.5 9h2M15.5 9h2M6.5 13h2M15.5 13h2"/>',
+  bot: '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/>',
+  obfuscate: '<path d="m8 5-5 7 5 7M16 5l5 7-5 7M14 4l-4 16"/>',
+  minify: '<path d="M9 4v5H4M15 20v-5h5M4 9l5-5M20 15l-5 5M10 10h4v4h-4z"/>',
+  history: '<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 5v4h4M12 7.5V12l3 2"/>',
+  fileText: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7"/>',
+  alert: '<path d="M12 4 3 20h18L12 4zM12 10v4M12 17h.01"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  send: '<path d="m21 3-9.5 18-2-7.5L3 11.5 21 3zM9.5 13.5 21 3"/>',
+  list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  hash: '<path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16"/>',
+  type: '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
+  spinner: '<path d="M12 3a9 9 0 0 1 9 9" opacity=".3"/><path d="M12 3a9 9 0 1 0 9 9"/>'
 };
 
 function icon(name, cls) {
@@ -35,60 +55,110 @@ function icon(name, cls) {
 function planeMark(cls) {
   return '<svg class="' + (cls || 'plane-mark') + '" viewBox="0 0 32 32" fill="none" aria-hidden="true">' +
     '<path d="M27.5 4.5 3.8 14.1l9.8 3.6 4.1 10.2 9.8-23.4Z" fill="currentColor"/>' +
-    '<path d="M13.6 17.7 27.5 4.5 17.7 27.9" stroke="#bfdbfe" stroke-width="1.3" stroke-linejoin="round" opacity=".8"/>' +
+    '<path d="M13.6 17.7 27.5 4.5 17.7 27.9" stroke="#c4b5fd" stroke-width="1.3" stroke-linejoin="round" opacity=".8"/>' +
     '</svg>';
+}
+
+function esc(text) {
+  return String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+
+function navItem(page, label, href, iconName, badge, dot) {
+  return '<a class="gsb-item" data-nav="' + page + '" data-tip="' + esc(label) + '" href="' + href + '">' +
+    '<span class="gsb-ic">' + (dot ? '<span class="gsb-dot" style="--dot:' + dot + '"></span>' : icon(iconName, 'gsb-svg')) + '</span>' +
+    '<span class="gsb-label">' + esc(label) + '</span>' +
+    (badge ? '<span class="gsb-badge">' + badge + '</span>' : '') +
+    '</a>';
+}
+
+/* Sidebar "Glassy V10": kapsul kaca yang bisa diciutkan jadi rail ikon,
+ * item aktif berupa pill putih yang menyambung ke tab putih di sisi kanan. */
+function sidebar() {
+  return `
+  <aside class="gsb" id="sidebar" aria-label="Navigasi utama">
+    <div class="gsb-main">
+      <div class="gsb-head">
+        <a class="gsb-logo" id="sidebar-logo" href="/" data-tip="Buka sidebar" aria-label="NEXUS CODE HUB — Beranda">${planeMark('gsb-plane')}</a>
+        <div class="gsb-title">
+          <span class="gsb-name">NEXUS CODE HUB</span>
+          <span class="gsb-sub">toolkit • bot • api</span>
+        </div>
+        <button class="gsb-round gsb-collapse" id="sidebar-collapse" type="button" aria-expanded="true" aria-label="Ciutkan sidebar" title="Ciutkan sidebar">${icon('chevronLeft', 'gsb-svg')}</button>
+        <button class="gsb-round gsb-close" id="sidebar-close" type="button" aria-label="Tutup menu" title="Tutup menu">${icon('close', 'gsb-svg')}</button>
+      </div>
+      <label class="gsb-search" for="sidebar-search" data-tip="Cari menu">
+        <span class="gsb-ic">${icon('search', 'gsb-svg')}</span>
+        <input id="sidebar-search" type="search" placeholder="Cari menu..." autocomplete="off" aria-label="Cari menu">
+        <kbd class="gsb-kbd">CTRL K</kbd>
+      </label>
+      <nav class="gsb-nav" aria-label="Menu utama">
+        <div class="gsb-scroll">
+          <div class="gsb-group">
+            ${navItem('home', 'Beranda', '/', 'home')}
+            ${navItem('tools', 'Code Tools', '/tools', 'tools', 'PRO')}
+            ${navItem('hosting', 'Hosting & Paste', '/hosting', 'hosting')}
+          </div>
+          <div class="gsb-group" id="custom-nav-group"></div>
+          <div class="gsb-sec"><span class="gsb-sec-text">Bot &amp; API</span><button class="gsb-add" id="section-add" type="button" aria-label="Tambah pintasan" title="Tambah pintasan">${icon('plus', 'gsb-svg')}</button></div>
+          <div class="gsb-group">
+            ${navItem('dashboard', 'Dashboard', '/admin', 'dashboard', '', '#22d3ee')}
+            ${navItem('users', 'User', '/admin/users', 'users', '', '#8b7cf6')}
+            ${navItem('licenses', 'Lisensi', '/admin/licenses', 'license', '', '#ffd75e')}
+            ${navItem('broadcast', 'Broadcast', '/admin/broadcast', 'broadcast', '', '#ff8fc7')}
+            ${navItem('logs', 'Log & Monitoring', '/admin/logs', 'logs', '', '#ef4d6a')}
+            ${navItem('docs', 'Dokumentasi API', '/docs', 'docs', '', '#a3e635')}
+          </div>
+        </div>
+      </nav>
+      <div class="gsb-foot">
+        <div class="gsb-pro">
+          <button class="gsb-ring" type="button" data-pro-upgrade data-tip="Go Pro" aria-label="Upgrade ke Pro">${icon('crown', 'gsb-svg')}</button>
+          <span class="gsb-pro-copy"><strong>Go Pro</strong><small>Fitur penuh</small></span>
+          <button class="gsb-up" type="button" data-pro-upgrade>Upgrade</button>
+        </div>
+        <div class="gsb-me">
+          <span class="gsb-av" aria-hidden="true">NX<i class="gsb-live"></i></span>
+          <span class="gsb-me-copy"><span class="gsb-me-name" id="profile-name">Owner</span><span class="gsb-me-sub">Online</span></span>
+          <button class="gsb-more" id="profile-menu" type="button" aria-label="Keluar" title="Keluar" data-tip="Keluar">${icon('login', 'gsb-svg')}</button>
+        </div>
+      </div>
+    </div>
+    <div class="gsb-tab" aria-hidden="true">
+      <span class="gsb-tab-ic" id="gsb-tab-ic"></span>
+      <span class="gsb-tab-label" id="gsb-tab-label"></span>
+    </div>
+  </aside>`;
 }
 
 function topbar(crumbs, actions) {
   return `<div class="topbar">
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false">
+      ${icon('menu', 'bi')}
+    </button>
     <div class="topbar-title"><span class="topbar-kicker">NEXUS CODE HUB</span><strong>${crumbs}</strong></div>
     <div class="spacer"></div>
     <div class="topbar-actions">
+      <button class="icon-btn" id="quick-search" type="button" aria-label="Cari menu" data-tip="Cari menu" title="Cari menu">${icon('search', 'bi')}</button>
       ${actions || ''}
       <a class="sec-chip" id="sec-chip" href="/admin/logs" aria-label="Buka monitoring" data-tip="Status sistem"><span class="sec-dot"></span><span>Lokal</span></a>
       <button class="icon-btn" id="theme-btn" type="button" aria-label="Ganti aksen" data-tip="Ganti aksen" title="Ganti aksen">${icon('sparkle', 'bi')}</button>
       <a class="icon-btn" id="top-settings-btn" href="/admin" aria-label="Pengaturan admin" data-tip="Pengaturan" title="Pengaturan">${icon('docs', 'bi')}</a>
-      <button class="avatar top-avatar" id="profile-menu" type="button" aria-label="Akun — keluar" title="Akun — keluar">NX<span class="dock-sr" id="profile-name">Owner</span></button>
+      <div class="avatar top-avatar" aria-hidden="true">NX</div>
     </div>
-  </div><!--/topbar-->`;
+  </div>`;
 }
 
-const ADMIN_PAGES = ['dashboard', 'users', 'licenses', 'broadcast', 'logs'];
-const ADMIN_TABS = [
-  ['dashboard', 'Dashboard', '/admin'],
-  ['users', 'User', '/admin/users'],
-  ['licenses', 'Lisensi', '/admin/licenses'],
-  ['broadcast', 'Broadcast', '/admin/broadcast'],
-  ['logs', 'Log', '/admin/logs']
-];
-
-function adminTabs(page) {
-  return '<nav class="admin-tabs" aria-label="Menu admin">' + ADMIN_TABS.map(function (tab) {
-    var on = tab[0] === page;
-    return '<a class="admin-tab' + (on ? ' active' : '') + '" href="' + tab[2] + '"' + (on ? ' aria-current="page"' : '') + '>' + tab[1] + '</a>';
-  }).join('') + '</nav>';
+function bottomItem(page, label, href, iconName, active) {
+  return '<a class="bottom-item' + (active ? ' active' : '') + '" data-nav="' + page + '" href="' + href + '">' + icon(iconName, 'bi') + '<small>' + label + '</small></a>';
 }
 
-const DOCK = [
-  ['home', 'Beranda', '/', 'home'],
-  ['tools', 'Tools', '/tools', 'tools'],
-  ['hosting', 'Hosting', '/hosting', 'hosting'],
-  ['dashboard', 'Admin', '/admin', 'dashboard'],
-  ['docs', 'Docs', '/docs', 'docs']
-];
-
-/* Dock "Glassy Tabs": bar kaca melayang, tab aktif dilingkari lengkung glow */
 function bottomNav(page) {
-  var key = ADMIN_PAGES.indexOf(page) >= 0 ? 'dashboard' : (page === 'paste' ? 'hosting' : page);
-  var index = DOCK.findIndex(function (item) { return item[0] === key; });
-  var items = DOCK.map(function (item, i) {
-    var on = i === index;
-    return '<a class="dock-item' + (on ? ' active' : '') + '" data-nav="' + item[0] + '" href="' + item[2] + '"' + (on ? ' aria-current="page"' : '') + '>' +
-      icon(item[3], 'dock-ic') + '<small>' + item[1] + '</small></a>';
-  }).join('');
-  return `<nav class="dock${index < 0 ? ' dock-none' : ''}" id="dock" aria-label="Navigasi utama" data-index="${index}" style="--i:${Math.max(index, 0)}">
-    <span class="dock-arch" aria-hidden="true"><svg viewBox="0 0 100 64" preserveAspectRatio="none"><path d="M0 63C17 63 20 5 50 5S83 63 100 63"/></svg></span>
-    ${items}
+  return `<nav class="bottom-nav" aria-label="Navigasi cepat">
+    ${bottomItem('home', 'Beranda', '/', 'home', page === 'home')}
+    ${bottomItem('tools', 'Tools', '/tools', 'tools', page === 'tools')}
+    ${bottomItem('hosting', 'Hosting', '/hosting', 'hosting', page === 'hosting')}
+    ${bottomItem('dashboard', 'Admin', '/admin', 'dashboard', page === 'dashboard')}
+    ${bottomItem('docs', 'Docs', '/docs', 'docs', page === 'docs')}
   </nav>`;
 }
 
@@ -102,7 +172,7 @@ function head(title, description, pageScripts) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#7657ff">
   <meta name="description" content="${description}">
   <meta name="robots" content="index,follow">
   <title>${title} — NEXUS CODE HUB</title>
@@ -111,7 +181,7 @@ function head(title, description, pageScripts) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/dock.css">
+  <link rel="stylesheet" href="/css/sidebar.css">
 ${threeTag}
 ${scripts}
 </head>`;
@@ -119,12 +189,12 @@ ${scripts}
 
 function shell(opts) {
   var isLogin = opts.page === 'login';
-  opts.content = String(opts.content).replace('<!--/topbar-->', ADMIN_PAGES.indexOf(opts.page) >= 0 ? adminTabs(opts.page) : '');
   var body = isLogin
     ? `<main class="auth-main" id="main" tabindex="-1">
     ${opts.content}
   </main>`
     : `<div class="app-shell" id="app-shell">
+    ${sidebar()}
     <div class="main-column">
       <main class="content-panel" id="main" tabindex="-1">
         <div class="content-inner">
@@ -133,6 +203,7 @@ function shell(opts) {
       </main>
     </div>
   </div>
+  <div class="gsb-scrim" id="sidebar-scrim" hidden></div>
   ${bottomNav(opts.page)}`;
   return `${head(opts.title, opts.description, opts.scripts)}
 <body data-page="${opts.page}">
@@ -157,11 +228,11 @@ pages['index.html'] = shell({
   content: `${topbar('<b>NEXUS</b> / Beranda', '<a class="btn btn-sm btn-ghost" href="/docs">Dokumentasi</a><a class="btn btn-primary btn-sm" href="/tools">Buka Tools</a>')}
   <section class="hero" aria-labelledby="hero-title">
     <canvas id="hero-canvas" aria-hidden="true"></canvas>
-    <span class="kicker" data-hero-fade>◈ Glassmorphism 2.0 • Liquid Glass</span>
+    <span class="kicker" data-hero-fade>${icon('sparkle', 'ui-ico')} Glassmorphism 2.0 • Liquid Glass</span>
     <h1 class="hero-title" id="hero-title">Satu hub untuk semua kode Anda.</h1>
     <p class="hero-sub" data-hero-fade>Obfuscate, minify, enkripsi, dan hosting paste dalam satu workspace. Panel admin lengkap dengan API siap pakai untuk bot Telegram dan WhatsApp.</p>
     <div class="hero-cta" data-hero-fade>
-      <a class="btn btn-primary btn-lg" href="/tools">Mulai Coding <span aria-hidden="true">→</span></a>
+      <a class="btn btn-primary btn-lg" href="/tools">Mulai Coding ${icon('arrowRight', 'ui-ico')}</a>
       <a class="btn btn-secondary btn-lg" href="/hosting">Hosting Paste</a>
     </div>
     <div class="hero-stats" data-hero-fade>
@@ -170,17 +241,17 @@ pages['index.html'] = shell({
       <div class="hero-stat"><b>2 Bot</b><span>Telegram &amp; WA</span></div>
       <div class="hero-stat"><b>REST</b><span>API v1</span></div>
     </div>
-    <div class="scroll-hint" aria-hidden="true">↓ scroll untuk menjelajah</div>
+    <div class="scroll-hint" aria-hidden="true">${icon('arrowDown', 'ui-ico')} scroll untuk menjelajah</div>
   </section>
 
   <div class="section-head" data-reveal><div><span class="kicker">Toolkit</span><h2>Semua yang Anda butuhkan</h2><p>Dari obfuskasi sampai analisis, semuanya berjalan cepat di browser atau melalui API.</p></div></div>
   <div class="grid grid-3" data-reveal-group>
-    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon">⌘</div><h3>Obfuscator 3 bahasa</h3><p>JavaScript dengan string array &amp; packer, HTML dengan anti-copy, Python berlapis base64+zlib+marshal.</p></article>
-    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon">◈</div><h3>Minify &amp; Beautify</h3><p>JS, HTML, CSS, JSON, dan Python. Ratakan atau rapikan kode dalam satu klik.</p></article>
-    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon">⚿</div><h3>Vault .vault.html</h3><p>Enkripsi AES-256-GCM + PBKDF2 sepenuhnya di browser. Satu file, satu password.</p></article>
-    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon">↗</div><h3>Paste hosting</h3><p>Link syntax highlight, raw link, QR, password, dan masa berlaku yang bisa diatur.</p></article>
-    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon">≡</div><h3>Diff &amp; Analyzer</h3><p>Bandingkan dua versi kode side-by-side dan cek ukuran, baris, serta error syntax.</p></article>
-    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon">⚡</div><h3>Bot &amp; REST API</h3><p>Endpoint konsisten dengan API key, webhook Telegram, dan incoming WhatsApp.</p></article>
+    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon">${icon('obfuscate', 'ui-ico')}</div><h3>Obfuscator 3 bahasa</h3><p>JavaScript dengan string array &amp; packer, HTML dengan anti-copy, Python berlapis base64+zlib+marshal.</p></article>
+    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon">${icon('minify', 'ui-ico')}</div><h3>Minify &amp; Beautify</h3><p>JS, HTML, CSS, JSON, dan Python. Ratakan atau rapikan kode dalam satu klik.</p></article>
+    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon">${icon('lock', 'ui-ico')}</div><h3>Vault .vault.html</h3><p>Enkripsi AES-256-GCM + PBKDF2 sepenuhnya di browser. Satu file, satu password.</p></article>
+    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon">${icon('link', 'ui-ico')}</div><h3>Paste hosting</h3><p>Link syntax highlight, raw link, QR, password, dan masa berlaku yang bisa diatur.</p></article>
+    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon">${icon('columns', 'ui-ico')}</div><h3>Diff &amp; Analyzer</h3><p>Bandingkan dua versi kode side-by-side dan cek ukuran, baris, serta error syntax.</p></article>
+    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon">${icon('bot', 'ui-ico')}</div><h3>Bot &amp; REST API</h3><p>Endpoint konsisten dengan API key, webhook Telegram, dan incoming WhatsApp.</p></article>
   </div>
 
   <div class="section-head" data-reveal><div><span class="kicker">Cara kerja</span><h2>Tiga langkah selesai</h2></div></div>
@@ -230,7 +301,7 @@ pages['tools.html'] = shell({
         <div>
           <label class="label">File sumber</label>
           <div class="dropzone compact js-upload" data-target="obf-input" data-chip="obf-file-chip" data-preview="obf-preview" data-limit="4">
-            <span class="dz-icon">⇪</span><b>Pilih file .js / .html / .py</b><span class="small muted">Ketuk atau tarik file ke sini • maks 4 MB</span>
+            <span class="dz-icon">${icon('upload', 'ui-ico')}</span><b>Pilih file .js / .html / .py</b><span class="small muted">Ketuk atau tarik file ke sini • maks 4 MB</span>
             <input type="file" id="obf-file" accept=".js,.mjs,.html,.htm,.py,.txt,.json" hidden>
           </div>
           <div class="file-chip" id="obf-file-chip" hidden></div>
@@ -257,7 +328,7 @@ pages['tools.html'] = shell({
         <div>
           <label class="label">File input</label>
           <div class="dropzone compact js-upload" data-target="fmt-input" data-chip="fmt-file-chip" data-preview="fmt-preview" data-limit="4">
-            <span class="dz-icon">⇪</span><b>Pilih file .js / .html / .css / .json / .py</b><span class="small muted">Ketuk atau tarik file ke sini • maks 4 MB</span>
+            <span class="dz-icon">${icon('upload', 'ui-ico')}</span><b>Pilih file .js / .html / .css / .json / .py</b><span class="small muted">Ketuk atau tarik file ke sini • maks 4 MB</span>
             <input type="file" id="fmt-file" accept=".js,.mjs,.html,.htm,.css,.json,.py,.txt" hidden>
           </div>
           <div class="file-chip" id="fmt-file-chip" hidden></div>
@@ -275,7 +346,7 @@ pages['tools.html'] = shell({
       <div class="card">
         <div class="card-head"><h3>Buat .vault.html</h3><div class="spacer"></div><span class="badge ok">100% client-side</span></div>
         <p class="card-sub">Enkripsi file .zip/.js/.html/.py atau teks menjadi satu file HTML yang bisa dibuka dengan password.</p>
-        <div class="field" style="margin-top:16px"><label class="label" for="vault-file">File (opsional)</label><div class="dropzone" id="vault-drop"><span class="dz-icon">⇪</span><b>Tarik file ke sini atau klik untuk pilih</b><span class="small muted" id="vault-file-name">Maks 8 MB • .zip .js .html .py .txt .json</span><input type="file" id="vault-file" accept=".zip,.js,.html,.py,.txt,.json,.css" hidden></div></div>
+        <div class="field" style="margin-top:16px"><label class="label" for="vault-file">File (opsional)</label><div class="dropzone" id="vault-drop"><span class="dz-icon">${icon('upload', 'ui-ico')}</span><b>Tarik file ke sini atau klik untuk pilih</b><span class="small muted" id="vault-file-name">Maks 8 MB • .zip .js .html .py .txt .json</span><input type="file" id="vault-file" accept=".zip,.js,.html,.py,.txt,.json,.css" hidden></div></div>
         <div class="field"><label class="label" for="vault-text">Atau teks</label><textarea class="textarea" id="vault-text" rows="5" placeholder="Teks rahasia..."></textarea></div>
         <div class="field"><label class="label" for="vault-password">Password (min. 8 karakter)</label><input class="input" id="vault-password" type="password" minlength="8" autocomplete="new-password" placeholder="••••••••"></div>
         <button class="btn btn-primary btn-block" type="button" id="vault-create">Enkripsi &amp; Download .vault.html</button>
@@ -296,7 +367,7 @@ pages['tools.html'] = shell({
       <div class="card">
         <h3 class="card-title">Encode / Decode</h3>
         <div class="field"><label class="label">File / teks</label>
-          <div class="dropzone compact js-upload" data-target="enc-text" data-chip="enc-file-chip"><span class="dz-icon">⇪</span><b>Unggah file untuk dienkripsi/encode</b><span class="small muted">Ketuk atau tarik file ke sini • maks 4 MB</span><input type="file" accept=".js,.mjs,.html,.htm,.css,.json,.py,.txt,.xml,.md" hidden></div>
+          <div class="dropzone compact js-upload" data-target="enc-text" data-chip="enc-file-chip"><span class="dz-icon">${icon('upload', 'ui-ico')}</span><b>Unggah file untuk dienkripsi/encode</b><span class="small muted">Ketuk atau tarik file ke sini • maks 4 MB</span><input type="file" accept=".js,.mjs,.html,.htm,.css,.json,.py,.txt,.xml,.md" hidden></div>
           <div class="file-chip" id="enc-file-chip" hidden></div>
           <textarea id="enc-text" hidden></textarea>
         </div>
@@ -306,7 +377,7 @@ pages['tools.html'] = shell({
       <div class="card">
         <h3 class="card-title">Hash &amp; JWT</h3>
         <div class="field"><label class="label">File untuk di-hash</label>
-          <div class="dropzone compact js-upload" data-target="hash-text" data-chip="hash-file-chip"><span class="dz-icon">⇪</span><b>Unggah file</b><span class="small muted">Hash langsung dari isi file</span><input type="file" accept=".js,.mjs,.html,.htm,.css,.json,.py,.txt,.xml,.md" hidden></div>
+          <div class="dropzone compact js-upload" data-target="hash-text" data-chip="hash-file-chip"><span class="dz-icon">${icon('upload', 'ui-ico')}</span><b>Unggah file</b><span class="small muted">Hash langsung dari isi file</span><input type="file" accept=".js,.mjs,.html,.htm,.css,.json,.py,.txt,.xml,.md" hidden></div>
           <div class="file-chip" id="hash-file-chip" hidden></div>
           <input id="hash-text" hidden>
         </div>
@@ -314,7 +385,7 @@ pages['tools.html'] = shell({
         <div class="code-view" style="margin-top:14px"><pre class="code"><code id="hash-output">—</code></pre></div>
         <div class="divider"></div>
         <div class="field"><label class="label">File JWT / token</label>
-          <div class="dropzone compact js-upload" data-target="jwt-input" data-chip="jwt-file-chip"><span class="dz-icon">⇪</span><b>Unggah file berisi token</b><span class="small muted">Atau simpan token di file .txt</span><input type="file" accept=".txt,.json,.jwt,.log" hidden></div>
+          <div class="dropzone compact js-upload" data-target="jwt-input" data-chip="jwt-file-chip"><span class="dz-icon">${icon('upload', 'ui-ico')}</span><b>Unggah file berisi token</b><span class="small muted">Atau simpan token di file .txt</span><input type="file" accept=".txt,.json,.jwt,.log" hidden></div>
           <div class="file-chip" id="jwt-file-chip" hidden></div>
           <input id="jwt-input" hidden>
         </div>
@@ -327,10 +398,10 @@ pages['tools.html'] = shell({
   <section data-tab-panel="convert" hidden style="margin-top:20px">
     <div class="grid grid-2">
       <div class="card">
-        <h3 class="card-title">File ↔ Base64</h3>
+        <h3 class="card-title">File / Base64</h3>
         <p class="card-sub">File menjadi data URL base64, atau base64 menjadi file yang bisa diunduh.</p>
         <input class="input" id="b64-file" type="file" style="margin-top:14px">
-        <div class="row-gap" style="margin-top:12px"><button class="btn btn-sm btn-primary" type="button" id="file-to-b64">File → Base64</button><button class="btn btn-sm btn-secondary" type="button" id="b64-to-file">Base64 → File</button></div>
+        <div class="row-gap" style="margin-top:12px"><button class="btn btn-sm btn-primary" type="button" id="file-to-b64">File ke Base64</button><button class="btn btn-sm btn-secondary" type="button" id="b64-to-file">Base64 ke File</button></div>
         <textarea class="textarea" id="file-b64" rows="7" placeholder="data:application/octet-stream;base64,..." style="margin-top:12px"></textarea>
         <div class="field"><label class="label" for="b64-filename">Nama file saat download</label><input class="input" id="b64-filename" value="file.bin"></div>
       </div>
@@ -349,11 +420,11 @@ pages['tools.html'] = shell({
       <div class="card-head"><h3>Diff checker side-by-side</h3><div class="spacer"></div><button class="btn btn-sm btn-primary" type="button" id="diff-run">Bandingkan</button></div>
       <div class="diff-side">
         <div><label class="label">Versi A</label>
-          <div class="dropzone compact js-upload" data-target="diff-left" data-chip="diff-a-chip"><span class="dz-icon">⇪</span><b>Unggah file versi A</b><span class="small muted">Ketuk atau tarik file ke sini</span><input type="file" hidden></div>
+          <div class="dropzone compact js-upload" data-target="diff-left" data-chip="diff-a-chip"><span class="dz-icon">${icon('upload', 'ui-ico')}</span><b>Unggah file versi A</b><span class="small muted">Ketuk atau tarik file ke sini</span><input type="file" hidden></div>
           <div class="file-chip" id="diff-a-chip" hidden></div><textarea id="diff-left" hidden></textarea>
         </div>
         <div><label class="label">Versi B</label>
-          <div class="dropzone compact js-upload" data-target="diff-right" data-chip="diff-b-chip"><span class="dz-icon">⇪</span><b>Unggah file versi B</b><span class="small muted">Ketuk atau tarik file ke sini</span><input type="file" hidden></div>
+          <div class="dropzone compact js-upload" data-target="diff-right" data-chip="diff-b-chip"><span class="dz-icon">${icon('upload', 'ui-ico')}</span><b>Unggah file versi B</b><span class="small muted">Ketuk atau tarik file ke sini</span><input type="file" hidden></div>
           <div class="file-chip" id="diff-b-chip" hidden></div><textarea id="diff-right" hidden></textarea>
         </div>
       </div>
@@ -361,15 +432,15 @@ pages['tools.html'] = shell({
     </div>
     <div class="card" style="margin-top:16px">
       <div class="card-head"><h3>Analyzer</h3><div class="spacer"></div><button class="btn btn-sm btn-secondary" type="button" id="analyze-run">Analisis</button></div>
-      <div class="dropzone compact js-upload" data-target="analyze-input" data-chip="analyze-file-chip" data-preview="analyze-preview"><span class="dz-icon">⇪</span><b>Unggah file JS / JSON / HTML untuk dianalisis</b><span class="small muted">Ketuk atau tarik file ke sini • maks 4 MB</span><input type="file" accept=".js,.mjs,.html,.htm,.json,.css,.py,.txt" hidden></div>
+      <div class="dropzone compact js-upload" data-target="analyze-input" data-chip="analyze-file-chip" data-preview="analyze-preview"><span class="dz-icon">${icon('upload', 'ui-ico')}</span><b>Unggah file JS / JSON / HTML untuk dianalisis</b><span class="small muted">Ketuk atau tarik file ke sini • maks 4 MB</span><input type="file" accept=".js,.mjs,.html,.htm,.json,.css,.py,.txt" hidden></div>
       <div class="file-chip" id="analyze-file-chip" hidden></div>
       <textarea id="analyze-input" hidden></textarea>
       <div class="code-view" style="margin-top:10px"><div class="code-view-head"><span>Pratinjau file</span></div><pre class="code"><code id="analyze-preview">Belum ada file dipilih.</code></pre></div>
       <div class="stat-grid" style="margin-top:16px">
-        <div class="card stat-card"><span class="stat-icon">#</span><div><div class="stat-value" id="an-bytes">—</div><div class="stat-label">Ukuran</div></div></div>
-        <div class="card stat-card"><span class="stat-icon teal">≡</span><div><div class="stat-value" id="an-lines">—</div><div class="stat-label">Baris</div></div></div>
-        <div class="card stat-card"><span class="stat-icon yellow">✓</span><div><div class="stat-value" id="an-status">—</div><div class="stat-label">Syntax</div></div></div>
-        <div class="card stat-card"><span class="stat-icon blue">◈</span><div><div class="stat-value" id="an-chars">—</div><div class="stat-label">Karakter</div></div></div>
+        <div class="card stat-card"><span class="stat-icon">${icon('hash', 'ui-ico')}</span><div><div class="stat-value" id="an-bytes">—</div><div class="stat-label">Ukuran</div></div></div>
+        <div class="card stat-card"><span class="stat-icon teal">${icon('list', 'ui-ico')}</span><div><div class="stat-value" id="an-lines">—</div><div class="stat-label">Baris</div></div></div>
+        <div class="card stat-card"><span class="stat-icon yellow">${icon('check', 'ui-ico')}</span><div><div class="stat-value" id="an-status">—</div><div class="stat-label">Syntax</div></div></div>
+        <div class="card stat-card"><span class="stat-icon blue">${icon('type', 'ui-ico')}</span><div><div class="stat-value" id="an-chars">—</div><div class="stat-label">Karakter</div></div></div>
       </div>
     </div>
   </section>`
@@ -385,7 +456,7 @@ pages['hosting.html'] = shell({
   <div class="grid grid-2">
     <div class="card">
       <div class="card-head"><h3>Buat paste baru</h3><div class="spacer"></div><span class="badge info">Publik • 12 req/menit</span></div>
-      <div class="dropzone" id="paste-drop" style="margin-bottom:14px"><span class="dz-icon">⇪</span><b>Tarik file ke sini atau klik untuk pilih</b><span class="small muted" id="paste-file-name">Maks 2 MB</span><input type="file" id="paste-file" hidden></div>
+      <div class="dropzone" id="paste-drop" style="margin-bottom:14px"><span class="dz-icon">${icon('upload', 'ui-ico')}</span><b>Tarik file ke sini atau klik untuk pilih</b><span class="small muted" id="paste-file-name">Maks 2 MB</span><input type="file" id="paste-file" hidden></div>
       <div class="field"><label class="label" for="paste-filename">Nama file</label><input class="input" id="paste-filename" value="snippet.js" maxlength="120"></div>
       <div class="field"><label class="label" for="paste-language">Bahasa</label><select class="select" id="paste-language"><option value="javascript">JavaScript</option><option value="html">HTML</option><option value="css">CSS</option><option value="python">Python</option><option value="json">JSON</option><option value="text">Teks</option></select></div>
       <div class="field"><label class="label">Pratinjau isi file</label>
@@ -402,11 +473,11 @@ pages['hosting.html'] = shell({
       <div class="card card-iridescent">
         <h3 class="card-title">Hasil</h3>
         <p class="card-sub">Link siap dibagikan. QR dibuat otomatis oleh server.</p>
-        <div id="paste-result"><div class="empty"><div class="empty-icon">↗</div>Belum ada paste dibuat.</div></div>
+        <div id="paste-result"><div class="empty"><div class="empty-icon">${icon('link', 'ui-ico')}</div>Belum ada paste dibuat.</div></div>
       </div>
       <div class="card">
         <div class="card-head"><h3>Paste terakhir di browser ini</h3><div class="spacer"></div><button class="btn btn-sm" type="button" id="paste-clear">Hapus riwayat</button></div>
-        <div id="paste-history"><div class="empty"><div class="empty-icon">≡</div>Riwayat kosong.</div></div>
+        <div id="paste-history"><div class="empty"><div class="empty-icon">${icon('history', 'ui-ico')}</div>Riwayat kosong.</div></div>
       </div>
     </div>
   </div>`
@@ -454,10 +525,10 @@ pages['admin/index.html'] = shell({
   <div class="section insights-shell">
     <div class="insights-label">${icon('sparkle', 'bi')}<strong>INSIGHTS</strong></div>
     <div class="insights">
-      <div class="insight"><span class="insight-icon blue">${icon('tools', 'bi')}</span><strong>Toolkit siap dipakai</strong><a class="link" href="/tools">Buka tools →</a></div>
-      <div class="insight"><span class="insight-icon cyan">${icon('hosting', 'bi')}</span><strong>Paste hosting dengan expiry &amp; password</strong><a class="link" href="/hosting">Buat paste →</a></div>
-      <div class="insight"><span class="insight-icon indigo">${icon('dashboard', 'bi')}</span><strong>User, lisensi, dan bot dalam satu panel</strong><a class="link" href="/admin/users">Kelola akses →</a></div>
-      <div class="insight"><span class="insight-icon amber">${icon('docs', 'bi')}</span><strong>API v1 untuk Telegram &amp; WhatsApp</strong><a class="link" href="/docs">Baca docs →</a></div>
+      <div class="insight"><span class="insight-icon blue">${icon('tools', 'bi')}</span><strong>Toolkit siap dipakai</strong><a class="link" href="/tools">Buka tools ${icon('arrowRight', 'ui-ico')}</a></div>
+      <div class="insight"><span class="insight-icon cyan">${icon('hosting', 'bi')}</span><strong>Paste hosting dengan expiry &amp; password</strong><a class="link" href="/hosting">Buat paste ${icon('arrowRight', 'ui-ico')}</a></div>
+      <div class="insight"><span class="insight-icon indigo">${icon('dashboard', 'bi')}</span><strong>User, lisensi, dan bot dalam satu panel</strong><a class="link" href="/admin/users">Kelola akses ${icon('arrowRight', 'ui-ico')}</a></div>
+      <div class="insight"><span class="insight-icon amber">${icon('docs', 'bi')}</span><strong>API v1 untuk Telegram &amp; WhatsApp</strong><a class="link" href="/docs">Baca docs ${icon('arrowRight', 'ui-ico')}</a></div>
     </div>
   </div>
 
@@ -468,7 +539,7 @@ pages['admin/index.html'] = shell({
       <div class="chart-legend"><span><i></i>Request API</span><span><i class="dashed"></i>Rata-rata harian</span></div>
     </div>
     <div class="card panel gauge-card">
-      <div class="panel-head"><div><span class="eyebrow">Kesehatan</span><h3 class="card-title mt-8">Status Redis</h3></div><a class="link" href="/admin/logs">Detail →</a></div>
+      <div class="panel-head"><div><span class="eyebrow">Kesehatan</span><h3 class="card-title mt-8">Status Redis</h3></div><a class="link" href="/admin/logs">Detail ${icon('arrowRight', 'ui-ico')}</a></div>
       <div class="gauge-wrap">
         <svg class="gauge-svg" viewBox="0 0 160 100" role="img" aria-label="Kesehatan Redis"><path class="gauge-track" d="M16 86 A64 64 0 0 1 144 86"></path><path class="gauge-value-arc" id="health-arc" d="M16 86 A64 64 0 0 1 144 86" stroke-dasharray="201.1" stroke-dashoffset="201.1"></path></svg>
         <div class="gauge-center"><strong id="health-gauge-value">—</strong><small>redis sehat</small></div>
@@ -479,19 +550,19 @@ pages['admin/index.html'] = shell({
 
   <div class="section bento">
     <div class="card card-pad span-5">
-      <div class="spread"><div><span class="eyebrow">Terbaru</span><h3 class="card-title mt-8">Log terakhir</h3></div><a class="btn btn-sm btn-ghost" href="/admin/logs">Semua log →</a></div>
-      <div class="mini-list mt-16" id="recent-logs"><div class="mini-row"><span class="mi">◌</span><span><strong>Memuat log…</strong><small>Redis</small></span></div></div>
+      <div class="spread"><div><span class="eyebrow">Terbaru</span><h3 class="card-title mt-8">Log terakhir</h3></div><a class="btn btn-sm btn-ghost" href="/admin/logs">Semua log ${icon('arrowRight', 'ui-ico')}</a></div>
+      <div class="mini-list mt-16" id="recent-logs"><div class="mini-row"><span class="mi"><span class="mini-ring"></span></span><span><strong>Memuat log…</strong><small>Redis</small></span></div></div>
     </div>
     <div class="card card-pad span-4">
-      <div class="spread"><div><span class="eyebrow">Populer</span><h3 class="card-title mt-8">Pemakaian tool</h3></div><a class="btn btn-sm btn-ghost" href="/tools">Tools →</a></div>
-      <div class="mini-list mt-16" id="tool-usage"><div class="mini-row"><span class="mi">◌</span><span><strong>Memuat…</strong><small>Statistik</small></span></div></div>
+      <div class="spread"><div><span class="eyebrow">Populer</span><h3 class="card-title mt-8">Pemakaian tool</h3></div><a class="btn btn-sm btn-ghost" href="/tools">Tools ${icon('arrowRight', 'ui-ico')}</a></div>
+      <div class="mini-list mt-16" id="tool-usage"><div class="mini-row"><span class="mi"><span class="mini-ring"></span></span><span><strong>Memuat…</strong><small>Statistik</small></span></div></div>
     </div>
     <div class="card card-pad challenge-card span-3">
       <div class="challenge-top"><span class="eyebrow">Bot &amp; webhook</span></div>
       <h3 class="card-title mt-8">Status Telegram</h3>
       <p class="challenge-q" id="bot-status">Mengecek konfigurasi bot...</p>
       <div class="row"><span class="badge hot" id="bot-chip">—</span></div>
-      <a class="btn btn-primary btn-block mt-16" href="/admin/broadcast">Buka broadcast →</a>
+      <a class="btn btn-primary btn-block mt-16" href="/admin/broadcast">Buka broadcast ${icon('arrowRight', 'ui-ico')}</a>
     </div>
   </div>`
 });
@@ -544,9 +615,9 @@ pages['broadcast.html'] = shell({
     </div>
     <div class="stack">
       <div class="stat-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-        <div class="card stat-card"><span class="stat-icon teal">↗</span><div><div class="stat-value" id="bc-sent">—</div><div class="stat-label">Terkirim</div></div></div>
+        <div class="card stat-card"><span class="stat-icon teal">${icon('send', 'ui-ico')}</span><div><div class="stat-value" id="bc-sent">—</div><div class="stat-label">Terkirim</div></div></div>
         <div class="card stat-card"><span class="stat-icon yellow">≡</span><div><div class="stat-value" id="bc-queue">—</div><div class="stat-label">Antrean</div></div></div>
-        <div class="card stat-card"><span class="stat-icon">!</span><div><div class="stat-value" id="bc-failed">—</div><div class="stat-label">Gagal</div></div></div>
+        <div class="card stat-card"><span class="stat-icon">${icon('alert', 'ui-ico')}</span><div><div class="stat-value" id="bc-failed">—</div><div class="stat-label">Gagal</div></div></div>
       </div>
       <div class="card">
         <div class="card-head"><h3>Webhook Telegram</h3><div class="spacer"></div><span class="badge" id="tg-status">—</span></div>
@@ -596,8 +667,8 @@ pages['login.html'] = shell({
       <form class="auth-form" id="login-form" novalidate>
         <div class="auth-field"><span>Username</span><input id="login-username" name="username" autocomplete="username" maxlength="64" required placeholder="owner"></div>
         <div class="auth-field"><span>Password</span><input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required placeholder="••••••••••"></div>
-        <div class="row between"><label class="checkline"><input type="checkbox" id="login-show"> Tampilkan password</label><span class="small">5x salah → kunci 15 menit</span></div>
-        <button class="auth-go" type="submit" id="login-submit">Masuk ke dashboard →</button>
+        <div class="row between"><label class="checkline"><input type="checkbox" id="login-show"> Tampilkan password</label><span class="small">5x salah akan mengunci selama 15 menit</span></div>
+        <button class="auth-go" type="submit" id="login-submit">Masuk ke dashboard ${icon('arrowRight', 'ui-ico')}</button>
       </form>
       <p class="auth-alt">Sesi disimpan dalam cookie httpOnly berbasis JWT. Tidak ada password hardcode.</p>
     </div>

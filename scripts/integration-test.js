@@ -21,7 +21,7 @@ let cookie = '';
 function record(name, ok, detail) {
   const entry = { name, ok: Boolean(ok), detail: String(detail || '') };
   results.push(entry);
-  console.log(`${ok ? '✅' : '❌'} ${name}${entry.detail ? ` — ${entry.detail}` : ''}`);
+  console.log(`${ok ? '[OK]' : '[FAIL]'} ${name}${entry.detail ? ` — ${entry.detail}` : ''}`);
   return ok;
 }
 
@@ -56,7 +56,7 @@ function body(response) {
 }
 
 async function run() {
-  console.log(`NEXUS integration test → ${BASE_URL}\n`);
+  console.log(`NEXUS integration test -> ${BASE_URL}\n`);
 
   const health = await request('GET', '/api/health');
   checkEnvelope('GET /api/health', health);

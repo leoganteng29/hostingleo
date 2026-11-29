@@ -10,12 +10,12 @@
 
   function renderHistory(items) {
     var box = $('bc-history');
-    if (!items || !items.length) { box.innerHTML = '<div class="empty"><div class="empty-icon">≡</div>Belum ada riwayat broadcast.</div>'; return; }
+    if (!items || !items.length) { box.innerHTML = '<div class="empty"><div class="empty-icon">' + N.icon('history', 'ui-ico') + '</div>Belum ada riwayat broadcast.</div>'; return; }
     box.innerHTML = '';
     items.slice(0, 20).forEach(function (item) {
       var row = document.createElement('div');
       row.className = 'paste-item';
-      row.innerHTML = '<span class="pi-icon">↗</span><span class="pi-main"><b></b><span></span></span>';
+      row.innerHTML = '<span class="pi-icon">' + N.icon('send', 'ui-ico') + '</span><span class="pi-main"><b></b><span></span></span>';
       row.querySelector('b').textContent = item.textPreview || '(tanpa teks)';
       row.querySelector('span span').textContent = 'Terkirim ' + item.sent + ' / ' + item.total + ' • gagal ' + item.failed + ' • ' + N.formatDate(item.createdAt);
       var badge = document.createElement('span');

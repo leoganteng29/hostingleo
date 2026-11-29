@@ -95,7 +95,7 @@
       '.box{width:min(440px,100%);padding:30px;border-radius:28px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(24px);box-shadow:0 30px 70px rgba(0,0,0,.4)}' +
       'h1{font-size:22px;margin:0 0 6px}p{color:#c8cbe6;font-size:13px;line-height:1.6}input,button{width:100%;box-sizing:border-box;min-height:44px;margin-top:12px;padding:10px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.25)}' +
       'input{background:rgba(0,0,0,.25);color:#fff}button{background:linear-gradient(135deg,#8a63ff,#18bfc4);color:#fff;font-weight:700;border:0;cursor:pointer}.meta{font-size:11px;color:#989cc0}.err{color:#ff97ab}</style>\n' +
-      '</head>\n<body>\n<main class="box">\n<h1>⚿ NEXUS Vault</h1>\n<p>File terenkripsi: <b>' + escapeForHtml(payload.filename) + '</b><br><span class="meta">' + payload.size + ' byte • AES-256-GCM • PBKDF2 ' + payload.iterations + ' iterasi</span></p>\n' +
+      '</head>\n<body>\n<main class="box">\n<h1><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:4px"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> NEXUS Vault</h1>\n<p>File terenkripsi: <b>' + escapeForHtml(payload.filename) + '</b><br><span class="meta">' + payload.size + ' byte • AES-256-GCM • PBKDF2 ' + payload.iterations + ' iterasi</span></p>\n' +
       '<input id="pw" type="password" autocomplete="current-password" placeholder="Masukkan password" aria-label="Password">\n' +
       '<button id="go" type="button">Dekripsi &amp; Unduh</button>\n<p class="err" id="err" role="alert"></p>\n</main>\n' +
       '<script type="application/json" id="vault-payload">' + data + '<\/script>\n' +
@@ -111,7 +111,7 @@
       'var k=await key(pw,u8(p.salt),p.iterations);var b=u8(p.ciphertext),t=u8(p.tag),all=new Uint8Array(b.length+t.length);all.set(b,0);all.set(t,b.length);\n' +
       'var plain=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:u8(p.iv),tagLength:128},k,all));\n' +
       'var blob=new Blob([plain],{type:"application/octet-stream"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=p.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},2000);\n' +
-      'document.getElementById("go").textContent="✓ Berhasil — file diunduh";\n' +
+      'document.getElementById("go").textContent="Berhasil — file diunduh";\n' +
       '}catch(e){err.textContent="Password salah atau file rusak."}\n' +
       '});\n})();\n<\/script>\n</body>\n</html>\n';
   }

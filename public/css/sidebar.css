@@ -1,0 +1,470 @@
+/* ==========================================================================
+   NEXUS CODE HUB — Glassy Sidebar V10 (adaptasi)
+   Referensi: video Glassy Sidebar V10. Kapsul kaca navy-ungu dengan active pill
+   putih yang menyambung ke tab putih di kanan (inverse corner), rail ikon
+   yang bisa diciutkan, kartu upgrade berbentuk cincin, dan profil.
+
+   CATATAN KETAJAMAN: panel sidebar sengaja TIDAK memakai backdrop-filter
+   pada elemenInduk karena efek itulah yang membuat teks/item jadi buram.
+   Latar dibuat solid (opaque) dengan gradien + glow, bukan kaca transparan.
+   Namespace: .gsb-* (dimuat setelah style.css).
+   ========================================================================== */
+
+.gsb {
+  --gsb-a: 118, 87, 255;
+  --gsb-b: 81, 69, 217;
+  --gsb-c: 5, 8, 23;
+  --gsb-ink: #2a1670;
+  --gsb-accent: #7657ff;
+  --gsb-ease: cubic-bezier(.22, 1, .36, 1);
+  --gsb-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --gsb-r: 16px;
+  --gsb-tab: 46px;
+  --gsb-tab-gap: 10px;
+  --gsb-pad: 14px;
+
+  position: relative;
+  display: block;
+  min-width: 0;
+  color: #fff;
+  font-family: var(--font-ui);
+  border-radius: 34px;
+  overflow: hidden;
+  isolation: isolate;
+  /* LATAR SOLID -> teks dan ikon tetap tajam (tidak buram) */
+  background:
+    radial-gradient(240px circle at 18% 0%, rgba(167, 139, 250, .18), transparent 70%),
+    radial-gradient(220px circle at 100% 100%, rgba(22, 200, 200, .16), transparent 72%),
+    linear-gradient(180deg, #1b1646 0%, #14123a 20%, #0b1030 55%, #050817 100%);
+  border: 1px solid rgba(167, 139, 250, .28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .3),
+    inset 0 0 50px rgba(167, 139, 250, .06),
+    0 50px 100px -30px rgba(0, 0, 0, .55),
+    0 22px 44px -22px rgba(0, 0, 0, .35);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .22);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html[data-accent="violet"] .gsb {
+  --gsb-a: 142, 106, 255; --gsb-b: 80, 50, 200; --gsb-c: 22, 12, 64; --gsb-ink: #2a1670;
+  background: radial-gradient(240px circle at 18% 0%, rgba(214, 190, 255, .18), transparent 70%),
+    linear-gradient(180deg, #2a1d63 0%, #1f144e 34%, #150d38 66%, #0b0722 100%);
+}
+html[data-accent="cyan"] .gsb {
+  --gsb-a: 34, 196, 226; --gsb-b: 14, 100, 170; --gsb-c: 6, 26, 56; --gsb-ink: #0a3a63;
+  background: radial-gradient(240px circle at 18% 0%, rgba(170, 240, 255, .18), transparent 70%),
+    linear-gradient(180deg, #123c5c 0%, #0e2f4d 34%, #0a203b 66%, #061226 100%);
+}
+
+/* Rim kaca memakai border + inset shadow pada .gsb (tanpa pseudo overlay):
+   overlay bertopeng ternyata mengaburkan/mengabu-abukan pill putih. */
+/* kilau mengikuti pointer */
+.gsb::after {
+  content: "";
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .11), transparent 70%);
+  opacity: var(--lit, 0);
+  transition: opacity .5s var(--gsb-ease);
+}
+.gsb:hover::after { --lit: 1; }
+
+.gsb *, .gsb *::before, .gsb *::after { box-sizing: border-box; }
+.gsb a, .gsb button, .gsb label { -webkit-tap-highlight-color: transparent; }
+.gsb svg { display: block; }
+.gsb .gsb-svg { width: 20px; height: 20px; flex: none; }
+
+.gsb-main {
+  position: relative;
+  display: flex; flex-direction: column;
+  width: calc(100% - var(--gsb-tab) - var(--gsb-tab-gap) - 2px);
+  height: 100%;
+  padding: 14px 0 12px var(--gsb-pad);
+  transition: width .45s var(--gsb-ease);
+}
+
+/* ------------------------------ header ------------------------------------ */
+.gsb-head {
+  display: flex; align-items: center; gap: 11px;
+  min-height: 48px; margin: 0 14px 16px 0;
+  flex: none;
+}
+.gsb-logo {
+  position: relative; flex: none;
+  width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff;
+  background:
+    radial-gradient(circle at 32% 22%, rgba(255, 255, 255, .62), rgba(255, 255, 255, .12) 44%, transparent 72%),
+    rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .3);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .65),
+    inset 0 -8px 14px rgba(8, 14, 43, .25),
+    0 12px 26px -10px rgba(0, 0, 0, .6),
+    0 0 28px -6px rgba(var(--gsb-a), .45);
+  transition: transform .45s var(--gsb-spring), box-shadow .3s var(--gsb-ease);
+}
+.gsb-logo:hover { transform: scale(1.06); }
+.gsb-logo:active { transform: scale(.94); }
+.gsb-plane { width: 22px; height: 22px; filter: drop-shadow(0 1px 2px rgba(8, 14, 43, .4)); }
+.gsb-title { min-width: 0; flex: 1; display: grid; gap: 1px; line-height: 1.2; }
+.gsb-name {
+  font-family: var(--font-display); font-size: 16.5px; line-height: 1.05; letter-spacing: -.02em; font-weight: 800; color: #fff;
+  overflow-wrap: anywhere;
+}
+.gsb-sub { font-size: 11.5px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; color: rgba(255, 255, 255, .7); }
+.gsb-round {
+  flex: none; width: 28px; height: 28px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; cursor: pointer;
+  background: linear-gradient(rgba(255, 255, 255, .26), rgba(255, 255, 255, .08));
+  border: 0;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .42), inset 0 0 0 1px rgba(255, 255, 255, .12), 0 6px 14px -6px rgba(0, 0, 0, .5);
+  transition: background .2s var(--gsb-ease), transform .3s var(--gsb-ease);
+}
+.gsb-round:hover { background: linear-gradient(rgba(255, 255, 255, .38), rgba(255, 255, 255, .14)); }
+.gsb-round:active { transform: scale(.92); }
+.gsb-round .gsb-svg { width: 15px; height: 15px; }
+.gsb-close { display: none; }
+
+/* ------------------------------ search ------------------------------------ */
+.gsb-search {
+  display: flex; align-items: center;
+  height: 44px; flex: none; margin: 0 14px 10px 0; cursor: text;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .14), inset 0 0 0 1px rgba(255, 255, 255, .1);
+  transition: background-color .25s var(--gsb-ease), box-shadow .25s var(--gsb-ease);
+}
+.gsb-search:hover { background: rgba(255, 255, 255, .16); }
+.gsb-search:focus-within {
+  background: rgba(255, 255, 255, .18);
+  box-shadow: inset 0 0 0 1px rgba(var(--gsb-a), .8), 0 0 0 4px rgba(var(--gsb-a), .2);
+}
+.gsb-search input {
+  flex: 1; min-width: 0; height: 100%;
+  border: 0; outline: 0; background: transparent; color: #fff;
+  font: 500 14px var(--font-ui);
+}
+.gsb-search input::placeholder { color: rgba(255, 255, 255, .72); }
+.gsb-search input::-webkit-search-cancel-button { display: none; }
+.gsb-kbd {
+  margin-right: 8px; padding: 3px 7px; border-radius: 8px;
+  font: 700 11px/1 var(--font-ui); color: rgba(255, 255, 255, .78);
+  background: rgba(255, 255, 255, .12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
+}
+
+/* ------------------------------ navigasi ---------------------------------- */
+.gsb-nav { flex: 1; min-height: 0; margin-top: 0; }
+.gsb-scroll {
+  height: 100%; overflow-x: hidden; overflow-y: auto;
+  padding: 0; margin: 0 -14px 0 0;
+  scrollbar-width: none; overscroll-behavior: contain;
+  /* TANPA mask-image: mask itulah yang membuat item di tepi tampak burem */
+}
+.gsb-scroll::-webkit-scrollbar { display: none; }
+.gsb-group:empty { display: none; }
+
+.gsb-item {
+  position: relative; isolation: isolate;
+  display: flex; align-items: center;
+  width: 100%; height: 44px; margin: 0 0 4px;
+  border-radius: 999px; color: #fff; text-decoration: none; cursor: pointer;
+  font: 600 14.5px/1 var(--font-ui); letter-spacing: -.005em;
+  background: linear-gradient(rgba(255, 255, 255, .16), rgba(255, 255, 255, .04));
+  box-shadow: inset 0 1px rgba(255, 255, 255, .24), inset 0 -1px rgba(0, 0, 0, .06), inset 0 0 0 1px rgba(255, 255, 255, .07), 0 10px 20px -12px rgba(0, 0, 0, .55);
+  transition: background .25s var(--gsb-ease), color .25s var(--gsb-ease), box-shadow .25s var(--gsb-ease),
+    width .6s var(--gsb-spring), margin .6s var(--gsb-spring), border-radius .3s var(--gsb-ease), transform .25s var(--gsb-ease);
+}
+.gsb-item::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: linear-gradient(105deg, transparent 25%, rgba(255, 255, 255, .22) 45%, transparent 62%);
+  transform: translateX(-120%); pointer-events: none;
+}
+.gsb-ic { position: relative; flex: none; width: 44px; height: 44px; display: grid; place-items: center; }
+.gsb-ic .gsb-svg { transition: transform .35s var(--gsb-spring); }
+.gsb-label {
+  flex: 1; min-width: 0; padding-right: 8px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: flex; align-items: center; gap: 8px;
+  transition: opacity .2s var(--gsb-ease);
+}
+.gsb-badge {
+  flex: none; margin-right: 12px; padding: 2px 7px; border-radius: 999px;
+  min-width: 20px; height: 20px; display: grid; place-items: center;
+  font: 800 10.5px/1 var(--font-ui); letter-spacing: .02em;
+  color: #fff; background: linear-gradient(180deg, #8b7cf6, #5145d9);
+  box-shadow: 0 4px 12px -4px rgba(118, 87, 255, .75);
+}
+.gsb-dot {
+  width: 11px; height: 11px; border-radius: 4px; background: var(--dot, #fff);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .12), 0 0 14px -1px var(--dot, #fff);
+}
+
+@media (hover: hover) {
+  .gsb-item:not(.active):hover {
+    background: linear-gradient(rgba(255, 255, 255, .25), rgba(255, 255, 255, .08));
+    box-shadow: inset 0 1px rgba(255, 255, 255, .34), inset 0 0 0 1px rgba(255, 255, 255, .12), 0 12px 24px -12px rgba(0, 0, 0, .6);
+  }
+  .gsb-item:not(.active):hover::after { transition: transform .8s var(--gsb-ease); transform: translateX(120%); }
+  .gsb-item:hover .gsb-ic .gsb-svg { transform: scale(1.1) rotate(-4deg); }
+}
+.gsb-item:active { transform: scale(.97); }
+.gsb-item:focus-visible, .gsb-logo:focus-visible, .gsb-round:focus-visible, .gsb-more:focus-visible,
+.gsb-ring:focus-visible, .gsb-up:focus-visible, .gsb-add:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, .9); outline-offset: 3px;
+}
+
+/* aktif: pill putih -> menyambung ke tab putih lewat lengkung inverse */
+.gsb-item.active {
+  width: calc(100% + 14px); margin-right: -14px;
+  border-radius: 999px 0 0 999px;
+  color: var(--gsb-ink); background: #fff;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, .55), 0 0 26px -6px rgba(var(--gsb-a), .5), inset 0 -3px 6px rgba(20, 32, 107, .06);
+  text-shadow: none;
+}
+.gsb-item.active::after { display: none; }
+.gsb-item.active .gsb-svg { color: rgb(var(--gsb-b)); stroke-width: 2px; }
+.gsb-item.active::before,
+.gsb-item.active::after {
+  content: ""; position: absolute; z-index: 2; pointer-events: none;
+  inset: auto; right: 0; width: var(--gsb-r); height: var(--gsb-r); transform: none;
+}
+.gsb-item.active::before {
+  top: calc(var(--gsb-r) * -1);
+  background: radial-gradient(circle at 0 0, transparent calc(var(--gsb-r) - .5px), #fff var(--gsb-r));
+}
+.gsb-item.active::after {
+  display: block;
+  bottom: calc(var(--gsb-r) * -1);
+  background: radial-gradient(circle at 0 100%, transparent calc(var(--gsb-r) - .5px), #fff var(--gsb-r));
+}
+.gsb-item.active .gsb-dot { box-shadow: 0 0 0 3px rgba(20, 32, 107, .1), 0 0 12px -1px var(--dot, #fff); }
+
+/* judul seksi */
+.gsb-sec {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 14px 14px 8px 0; min-height: 24px;
+  font: 800 11px/1 var(--font-ui); letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .62);
+}
+.gsb-sec::before {
+  content: ""; position: absolute; left: 3px; top: 50%; width: 18px; height: 2px;
+  margin-top: -1px; border-radius: 2px; background: rgba(255, 255, 255, .4);
+}
+.gsb-sec-text { padding-left: 26px; }
+.gsb-add {
+  width: 24px; height: 24px; padding: 0; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; color: #fff; flex: none;
+  background: rgba(255, 255, 255, .1); border: 0;
+  transition: background .25s var(--gsb-ease), color .25s var(--gsb-ease), transform .3s var(--gsb-spring);
+}
+.gsb-add .gsb-svg { width: 13px; height: 13px; }
+.gsb-add:hover { background: rgba(255, 255, 255, .25); transform: rotate(90deg); }
+
+/* ------------------------------ footer ------------------------------------ */
+.gsb-foot { padding: 12px 14px 0 0; border-top: 1px solid rgba(255, 255, 255, .1); display: grid; gap: 10px; flex: none; }
+.gsb-pro {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px; border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04));
+  box-shadow: inset 0 1px rgba(255, 255, 255, .24), inset 0 0 0 1px rgba(255, 255, 255, .09);
+}
+.gsb-ring {
+  position: relative; flex: none; width: 44px; height: 44px; padding: 0; border: 0; cursor: pointer;
+  border-radius: 50%; display: grid; place-items: center; color: #b9a6ff;
+  background: rgba(255, 255, 255, .06);
+}
+.gsb-ring::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: conic-gradient(from 210deg, #a675ff, var(--gsb-accent) 40%, #16c8c8 75%, #a675ff);
+  -webkit-mask: radial-gradient(circle, transparent 60%, #000 62%);
+  mask: radial-gradient(circle, transparent 60%, #000 62%);
+}
+.gsb-ring .gsb-svg { position: relative; width: 17px; height: 17px; fill: rgba(165, 117, 255, .22); }
+.gsb-pro-copy { flex: 1; min-width: 0; display: grid; gap: 1px; line-height: 1.25; }
+.gsb-pro-copy strong { font-size: 13.5px; font-weight: 700; }
+.gsb-pro-copy small { font-size: 11.5px; color: rgba(255, 255, 255, .7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gsb-up {
+  flex: none; height: 30px; padding: 0 11px; border: 0; border-radius: 999px; cursor: pointer;
+  font: 800 12px var(--font-ui); color: #fff;
+  background: linear-gradient(180deg, #8b7cf6, #5145d9);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .45), 0 8px 16px -8px rgba(118, 87, 255, .9);
+  transition: transform .3s var(--gsb-spring), filter .2s;
+}
+.gsb-up:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.gsb-up:active { scale: .94; }
+
+.gsb-me { display: flex; align-items: center; min-height: 44px; }
+.gsb-av {
+  position: relative; flex: none; width: 44px; height: 44px; display: grid; place-items: center;
+  font: 800 13px var(--font-ui); color: #fff;
+  background: radial-gradient(circle at 30% 22%, rgba(255, 255, 255, .45), transparent 45%), linear-gradient(140deg, #8b7cf6, #5145d9 64%, #16c8c8);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(167, 139, 250, .42), 0 10px 22px -10px rgba(0, 0, 0, .6);
+}
+.gsb-live {
+  position: absolute; right: 0; bottom: 1px; width: 11px; height: 11px; border-radius: 50%;
+  background: #4ee597; border: 2px solid #050817;
+}
+.gsb-me-copy { flex: 1; min-width: 0; padding-left: 12px; display: grid; gap: 1px; line-height: 1.25; }
+.gsb-me-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gsb-me-sub { font-size: 11.5px; font-weight: 500; color: rgba(255, 255, 255, .7); }
+.gsb-more {
+  flex: none; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; color: rgba(255, 255, 255, .75); background: transparent;
+  transition: background .25s var(--gsb-ease), color .25s var(--gsb-ease);
+}
+.gsb-more:hover { background: rgba(255, 255, 255, .16); color: #fff; }
+.gsb-more .gsb-svg { width: 18px; height: 18px; }
+
+/* ----------------------------- tab putih ---------------------------------- */
+.gsb-tab {
+  position: absolute; z-index: 1;
+  top: var(--gsb-tab-gap); bottom: var(--gsb-tab-gap); right: var(--gsb-tab-gap);
+  width: var(--gsb-tab);
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  gap: 12px;
+  padding: 16px 0 18px; border-radius: 26px 36px 36px 26px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 20px 44px -20px rgba(0, 0, 0, .45);
+  transition: opacity .3s var(--gsb-ease), transform .45s var(--gsb-ease);
+}
+.gsb-tab-ic {
+  width: 42px; height: 42px; border-radius: 15px; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(180deg, rgb(var(--gsb-a)), rgb(var(--gsb-b)));
+  box-shadow: inset 0 1px rgba(255, 255, 255, .35), 0 10px 18px -10px rgba(var(--gsb-b), .9);
+}
+.gsb-tab-ic svg { width: 18px; height: 18px; }
+.gsb-tab-ic .gsb-ic { width: 100%; height: 100%; }
+.gsb-tab-label {
+  margin-top: auto;
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font: 800 11px var(--font-ui); letter-spacing: .24em; text-transform: uppercase;
+  color: #6b645c; white-space: nowrap;
+}
+
+/* ------------------------------ tooltip rail ------------------------------ */
+.gsb-tip {
+  position: fixed; z-index: 90; pointer-events: none; opacity: 0;
+  transform: translate(-6px, -50%);
+  padding: 8px 12px; border-radius: 11px;
+  font: 600 12.5px/1 var(--font-ui); color: #fff; white-space: nowrap;
+  background: #141a3a; border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .14), 0 14px 30px -12px rgba(0, 0, 0, .7);
+  transition: opacity .18s var(--gsb-ease), transform .25s var(--gsb-ease);
+}
+.gsb-tip.show { opacity: 1; transform: translate(0, -50%); }
+
+/* ------------------------------ scrim ------------------------------------- */
+.gsb-scrim {
+  position: fixed; inset: 0; z-index: 55;
+  background: rgba(4, 8, 32, .62); opacity: 0;
+  transition: opacity .35s var(--gsb-ease);
+}
+.gsb-scrim.show { opacity: 1; }
+
+@keyframes gsbIn {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   DESKTOP & TABLET (>= 768px): sidebar menempel, bisa diciutkan jadi rail
+   ========================================================================== */
+@media (min-width: 768px) {
+  body .app-shell { --gsb-w: 296px; --gsb-gap: 20px; grid-template-columns: var(--gsb-w) minmax(0, 1fr); }
+  body .app-shell.collapsed { --gsb-w: 78px; grid-template-columns: var(--gsb-w) minmax(0, 1fr); }
+  html.gsb-ready body .app-shell { transition: grid-template-columns .5s var(--gsb-ease), gap .3s var(--gsb-ease); }
+
+  .gsb {
+    position: sticky; top: var(--gsb-gap); align-self: start; width: auto;
+    height: calc(100vh - var(--gsb-gap) * 2); height: calc(100dvh - var(--gsb-gap) * 2);
+  }
+  .gsb-scrim { display: none; }
+  .gsb-close { display: none; }
+
+  /* --- rail (diciutkan) --- */
+  .app-shell.collapsed .gsb { border-radius: 39px; }
+  .app-shell.collapsed .gsb-main { width: 100%; padding-left: 17px; padding-right: 17px; }
+  .app-shell.collapsed .gsb-logo, .app-shell.collapsed .gsb-search { width: 44px; height: 44px; min-height: 44px; }
+  .app-shell.collapsed .gsb-search { margin: 0 0 10px; }
+  .app-shell.collapsed .gsb-ic, .app-shell.collapsed .gsb-av { width: 44px; height: 44px; }
+  .app-shell.collapsed .gsb-tab { opacity: 0; transform: translateX(14px); pointer-events: none; }
+  .app-shell.collapsed .gsb-title,
+  .app-shell.collapsed .gsb-collapse,
+  .app-shell.collapsed .gsb-label,
+  .app-shell.collapsed .gsb-search input,
+  .app-shell.collapsed .gsb-kbd,
+  .app-shell.collapsed .gsb-pro-copy,
+  .app-shell.collapsed .gsb-up,
+  .app-shell.collapsed .gsb-me-copy,
+  .app-shell.collapsed .gsb-more,
+  .app-shell.collapsed .gsb-sec-text,
+  .app-shell.collapsed .gsb-add { display: none; }
+  .app-shell.collapsed .gsb-head,
+  .app-shell.collapsed .gsb-search,
+  .app-shell.collapsed .gsb-foot { margin-right: 0; padding-right: 0; }
+  .app-shell.collapsed .gsb-head { margin-bottom: 12px; }
+  .app-shell.collapsed .gsb-search { cursor: pointer; }
+  .app-shell.collapsed .gsb-item { width: 44px; height: 44px; margin: 0 0 4px; }
+  .app-shell.collapsed .gsb-item.active { width: 44px; margin: 0 0 4px; border-radius: 50%; }
+  .app-shell.collapsed .gsb-item.active::before,
+  .app-shell.collapsed .gsb-item.active::after { display: none; }
+  .app-shell.collapsed .gsb-item.active .gsb-ic::after {
+    content: ""; position: absolute; left: -10px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px;
+    border-radius: 50%; background: #fff; box-shadow: 0 0 8px rgba(255, 255, 255, .8);
+  }
+  .app-shell.collapsed .gsb-badge {
+    position: absolute; top: 6px; right: 6px; width: 11px; height: 11px; padding: 0; margin: 0;
+    font-size: 0; border-radius: 50%; border: 2px solid rgb(var(--gsb-b));
+  }
+  .app-shell.collapsed .gsb-sec { height: 2px; min-height: 0; width: 18px; margin: 9px auto; background: transparent; }
+  .app-shell.collapsed .gsb-sec::before { left: 50%; transform: translateX(-50%); }
+  .app-shell.collapsed .gsb-pro { padding: 0; background: none; box-shadow: none; justify-content: center; }
+  .app-shell.collapsed .gsb-ring { width: 44px; height: 44px; }
+  .app-shell.collapsed .gsb-foot { padding-top: 10px; justify-items: center; }
+  .app-shell.collapsed .gsb-me { justify-content: center; }
+  .app-shell.collapsed .gsb-logo { cursor: e-resize; }
+}
+@media (min-width: 1560px) {
+  body .app-shell { --gsb-gap: 26px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  body .app-shell { --gsb-gap: 14px; --gsb-w: 280px; }
+  body .app-shell.collapsed { --gsb-w: 78px; }
+}
+
+/* ==========================================================================
+   MOBILE (< 768px): drawer kaca melayang dari kiri
+   ========================================================================== */
+@media (max-width: 767px) {
+  body .app-shell { z-index: auto; }
+  .gsb {
+    position: fixed; z-index: 60;
+    top: calc(10px + env(safe-area-inset-top)); bottom: calc(10px + env(safe-area-inset-bottom)); left: 10px;
+    width: min(330px, calc(100vw - 20px)); height: auto;
+    transform: translateX(calc(-100% - 24px));
+    visibility: hidden;
+    transition: transform .5s var(--gsb-spring), visibility 0s linear .5s;
+    will-change: transform;
+  }
+  body.sidebar-open .gsb, .gsb.open {
+    transform: none; visibility: visible;
+    transition: transform .5s var(--gsb-spring), visibility 0s;
+  }
+  .gsb-collapse { display: none; }
+  .gsb-close { display: grid; }
+  .gsb-main { overscroll-behavior: contain; }
+  body.sidebar-open .gsb-item {
+    animation: gsbIn .5s var(--gsb-ease) both;
+    animation-delay: calc(var(--i, 0) * 30ms + 140ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gsb, .gsb-main, .gsb-item, .gsb-tab, .gsb-tip, .gsb-scrim, .gsb-logo, .gsb-ic .gsb-svg { transition-duration: .001ms !important; }
+  body.sidebar-open .gsb-item { animation: none; }
+}

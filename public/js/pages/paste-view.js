@@ -22,7 +22,7 @@
     var lang = paste.language || 'text';
     var body;
     if (encoding === 'base64' || paste.contentBase64) {
-      body = '<div class="empty"><div class="empty-icon">▤</div>File biner tidak dapat dirender sebagai teks.<br>' +
+      body = '<div class="empty"><div class="empty-icon">' + N.icon('fileText', 'ui-ico') + '</div>File biner tidak dapat dirender sebagai teks.<br>' +
         '<a class="btn btn-primary btn-sm" style="margin-top:12px" href="' + N.escapeHtml(paste.rawUrl || ('/api/paste/' + pasteId + '?raw=1&download=1')) + '">Unduh file</a></div>';
     } else {
       body = '<div class="code-view"><div class="code-view-head"><span>' + N.escapeHtml(paste.filename || 'snippet') + ' • ' + N.escapeHtml(lang) + '</span><div class="spacer"></div>' +
@@ -71,7 +71,7 @@
       $('paste-sub').textContent = 'Dibuat ' + N.formatDate(meta.createdAt) + ' • ' + (meta.expiryLabel || '—') + ' • ' + N.formatBytes(meta.size);
       if (meta.hasPassword) {
         $('paste-lock').hidden = false;
-        $('paste-view').innerHTML = '<div class="card"><div class="empty"><div class="empty-icon">⚿</div>Paste ini dilindungi password.</div></div>';
+        $('paste-view').innerHTML = '<div class="card"><div class="empty"><div class="empty-icon">' + N.icon('lock', 'ui-ico') + '</div>Paste ini dilindungi password.</div></div>';
         $('paste-unlock').addEventListener('click', function () { unlock($('paste-unlock-password').value); });
       } else {
         unlock('');
@@ -79,7 +79,7 @@
     } catch (e) {
       $('paste-title').textContent = 'Paste tidak tersedia';
       $('paste-sub').textContent = N.apiErrorMessage(e);
-      $('paste-view').innerHTML = '<div class="card"><div class="empty"><div class="empty-icon">!</div>Link mungkin salah, sudah kedaluwarsa, atau dihapus.</div></div>';
+      $('paste-view').innerHTML = '<div class="card"><div class="empty"><div class="empty-icon">' + N.icon('alert', 'ui-ico') + '</div>Link mungkin salah, sudah kedaluwarsa, atau dihapus.</div></div>';
     }
   }
 

@@ -38,7 +38,7 @@ module.exports = apiHandler(
     await logEvent({
       level: 'info',
       event: 'api.obfuscate',
-      message: `API obfuscate ${language} (${result.inputBytes}B → ${result.outputBytes}B)`,
+      message: `API obfuscate ${language} (${result.inputBytes}B -> ${result.outputBytes}B)`,
       actor: auth.user,
       ipHash: hashIdentifier(ctx.ip),
       requestId: ctx.reqId,

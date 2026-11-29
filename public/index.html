@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#7657ff">
   <meta name="description" content="NEXUS CODE HUB — obfuscator, minifier, enkripsi vault, paste hosting, panel admin dan API bot Telegram/WhatsApp dalam satu tempat.">
   <meta name="robots" content="index,follow">
   <title>Beranda — NEXUS CODE HUB</title>
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/dock.css">
+  <link rel="stylesheet" href="/css/sidebar.css">
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous" defer></script>
   <script src="/vendor/gsap.min.js" defer></script>
   <script src="/vendor/ScrollTrigger.min.js" defer></script>
@@ -26,27 +26,85 @@
   <a class="skip-link" href="#main">Lewati ke konten</a>
   <div class="ambient-bg" aria-hidden="true"><span class="cloud cloud-a"></span><span class="cloud cloud-b"></span></div>
   <div class="app-shell" id="app-shell">
+    
+  <aside class="gsb" id="sidebar" aria-label="Navigasi utama">
+    <div class="gsb-main">
+      <div class="gsb-head">
+        <a class="gsb-logo" id="sidebar-logo" href="/" data-tip="Buka sidebar" aria-label="NEXUS CODE HUB — Beranda"><svg class="gsb-plane" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M27.5 4.5 3.8 14.1l9.8 3.6 4.1 10.2 9.8-23.4Z" fill="currentColor"/><path d="M13.6 17.7 27.5 4.5 17.7 27.9" stroke="#c4b5fd" stroke-width="1.3" stroke-linejoin="round" opacity=".8"/></svg></a>
+        <div class="gsb-title">
+          <span class="gsb-name">NEXUS CODE HUB</span>
+          <span class="gsb-sub">toolkit • bot • api</span>
+        </div>
+        <button class="gsb-round gsb-collapse" id="sidebar-collapse" type="button" aria-expanded="true" aria-label="Ciutkan sidebar" title="Ciutkan sidebar"><svg class="gsb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button class="gsb-round gsb-close" id="sidebar-close" type="button" aria-label="Tutup menu" title="Tutup menu"><svg class="gsb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <label class="gsb-search" for="sidebar-search" data-tip="Cari menu">
+        <span class="gsb-ic"><svg class="gsb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></span>
+        <input id="sidebar-search" type="search" placeholder="Cari menu..." autocomplete="off" aria-label="Cari menu">
+        <kbd class="gsb-kbd">CTRL K</kbd>
+      </label>
+      <nav class="gsb-nav" aria-label="Menu utama">
+        <div class="gsb-scroll">
+          <div class="gsb-group">
+            <a class="gsb-item" data-nav="home" data-tip="Beranda" href="/"><span class="gsb-ic"><svg class="gsb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="gsb-label">Beranda</span></a>
+            <a class="gsb-item" data-nav="tools" data-tip="Code Tools" href="/tools"><span class="gsb-ic"><svg class="gsb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2 2 0 0 0 2.8 2.8l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.8 2.8-2.8-.7-.7-2.8z"/></svg></span><span class="gsb-label">Code Tools</span><span class="gsb-badge">PRO</span></a>
+            <a class="gsb-item" data-nav="hosting" data-tip="Hosting &amp; Paste" href="/hosting"><span class="gsb-ic"><svg class="gsb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM3 3h18v4H3zM9 12h6v2H9z"/></svg></span><span class="gsb-label">Hosting &amp; Paste</span></a>
+          </div>
+          <div class="gsb-group" id="custom-nav-group"></div>
+          <div class="gsb-sec"><span class="gsb-sec-text">Bot &amp; API</span><button class="gsb-add" id="section-add" type="button" aria-label="Tambah pintasan" title="Tambah pintasan"><svg class="gsb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          <div class="gsb-group">
+            <a class="gsb-item" data-nav="dashboard" data-tip="Dashboard" href="/admin"><span class="gsb-ic"><span class="gsb-dot" style="--dot:#22d3ee"></span></span><span class="gsb-label">Dashboard</span></a>
+            <a class="gsb-item" data-nav="users" data-tip="User" href="/admin/users"><span class="gsb-ic"><span class="gsb-dot" style="--dot:#8b7cf6"></span></span><span class="gsb-label">User</span></a>
+            <a class="gsb-item" data-nav="licenses" data-tip="Lisensi" href="/admin/licenses"><span class="gsb-ic"><span class="gsb-dot" style="--dot:#ffd75e"></span></span><span class="gsb-label">Lisensi</span></a>
+            <a class="gsb-item" data-nav="broadcast" data-tip="Broadcast" href="/admin/broadcast"><span class="gsb-ic"><span class="gsb-dot" style="--dot:#ff8fc7"></span></span><span class="gsb-label">Broadcast</span></a>
+            <a class="gsb-item" data-nav="logs" data-tip="Log &amp; Monitoring" href="/admin/logs"><span class="gsb-ic"><span class="gsb-dot" style="--dot:#ef4d6a"></span></span><span class="gsb-label">Log &amp; Monitoring</span></a>
+            <a class="gsb-item" data-nav="docs" data-tip="Dokumentasi API" href="/docs"><span class="gsb-ic"><span class="gsb-dot" style="--dot:#a3e635"></span></span><span class="gsb-label">Dokumentasi API</span></a>
+          </div>
+        </div>
+      </nav>
+      <div class="gsb-foot">
+        <div class="gsb-pro">
+          <button class="gsb-ring" type="button" data-pro-upgrade data-tip="Go Pro" aria-label="Upgrade ke Pro"><svg class="gsb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5 8 12l4-6.5 4 6.5 4.5-3.5-1.8 10H5.3z"/></svg></button>
+          <span class="gsb-pro-copy"><strong>Go Pro</strong><small>Fitur penuh</small></span>
+          <button class="gsb-up" type="button" data-pro-upgrade>Upgrade</button>
+        </div>
+        <div class="gsb-me">
+          <span class="gsb-av" aria-hidden="true">NX<i class="gsb-live"></i></span>
+          <span class="gsb-me-copy"><span class="gsb-me-name" id="profile-name">Owner</span><span class="gsb-me-sub">Online</span></span>
+          <button class="gsb-more" id="profile-menu" type="button" aria-label="Keluar" title="Keluar" data-tip="Keluar"><svg class="gsb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5v16h6M14 8l4 4-4 4M9 12h9"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="gsb-tab" aria-hidden="true">
+      <span class="gsb-tab-ic" id="gsb-tab-ic"></span>
+      <span class="gsb-tab-label" id="gsb-tab-label"></span>
+    </div>
+  </aside>
     <div class="main-column">
       <main class="content-panel" id="main" tabindex="-1">
         <div class="content-inner">
           <div class="topbar">
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false">
+      <svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <div class="topbar-title"><span class="topbar-kicker">NEXUS CODE HUB</span><strong><b>NEXUS</b> / Beranda</strong></div>
     <div class="spacer"></div>
     <div class="topbar-actions">
+      <button class="icon-btn" id="quick-search" type="button" aria-label="Cari menu" data-tip="Cari menu" title="Cari menu"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></button>
       <a class="btn btn-sm btn-ghost" href="/docs">Dokumentasi</a><a class="btn btn-primary btn-sm" href="/tools">Buka Tools</a>
       <a class="sec-chip" id="sec-chip" href="/admin/logs" aria-label="Buka monitoring" data-tip="Status sistem"><span class="sec-dot"></span><span>Lokal</span></a>
       <button class="icon-btn" id="theme-btn" type="button" aria-label="Ganti aksen" data-tip="Ganti aksen" title="Ganti aksen"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 14 9l5.8 2-5.8 2-2 5.8-2-5.8-5.8-2L10 9l2-5.8Z"/><path d="m18.8 16.5.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5Z"/></svg></button>
       <a class="icon-btn" id="top-settings-btn" href="/admin" aria-label="Pengaturan admin" data-tip="Pengaturan" title="Pengaturan"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 13h8M8 17h6"/></svg></a>
-      <button class="avatar top-avatar" id="profile-menu" type="button" aria-label="Akun — keluar" title="Akun — keluar">NX<span class="dock-sr" id="profile-name">Owner</span></button>
+      <div class="avatar top-avatar" aria-hidden="true">NX</div>
     </div>
   </div>
   <section class="hero" aria-labelledby="hero-title">
     <canvas id="hero-canvas" aria-hidden="true"></canvas>
-    <span class="kicker" data-hero-fade>◈ Glassmorphism 2.0 • Liquid Glass</span>
+    <span class="kicker" data-hero-fade><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 14 9l5.8 2-5.8 2-2 5.8-2-5.8-5.8-2L10 9l2-5.8Z"/><path d="m18.8 16.5.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5Z"/></svg> Glassmorphism 2.0 • Liquid Glass</span>
     <h1 class="hero-title" id="hero-title">Satu hub untuk semua kode Anda.</h1>
     <p class="hero-sub" data-hero-fade>Obfuscate, minify, enkripsi, dan hosting paste dalam satu workspace. Panel admin lengkap dengan API siap pakai untuk bot Telegram dan WhatsApp.</p>
     <div class="hero-cta" data-hero-fade>
-      <a class="btn btn-primary btn-lg" href="/tools">Mulai Coding <span aria-hidden="true">→</span></a>
+      <a class="btn btn-primary btn-lg" href="/tools">Mulai Coding <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></a>
       <a class="btn btn-secondary btn-lg" href="/hosting">Hosting Paste</a>
     </div>
     <div class="hero-stats" data-hero-fade>
@@ -55,17 +113,17 @@
       <div class="hero-stat"><b>2 Bot</b><span>Telegram &amp; WA</span></div>
       <div class="hero-stat"><b>REST</b><span>API v1</span></div>
     </div>
-    <div class="scroll-hint" aria-hidden="true">↓ scroll untuk menjelajah</div>
+    <div class="scroll-hint" aria-hidden="true"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg> scroll untuk menjelajah</div>
   </section>
 
   <div class="section-head" data-reveal><div><span class="kicker">Toolkit</span><h2>Semua yang Anda butuhkan</h2><p>Dari obfuskasi sampai analisis, semuanya berjalan cepat di browser atau melalui API.</p></div></div>
   <div class="grid grid-3" data-reveal-group>
-    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon">⌘</div><h3>Obfuscator 3 bahasa</h3><p>JavaScript dengan string array &amp; packer, HTML dengan anti-copy, Python berlapis base64+zlib+marshal.</p></article>
-    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon">◈</div><h3>Minify &amp; Beautify</h3><p>JS, HTML, CSS, JSON, dan Python. Ratakan atau rapikan kode dalam satu klik.</p></article>
-    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon">⚿</div><h3>Vault .vault.html</h3><p>Enkripsi AES-256-GCM + PBKDF2 sepenuhnya di browser. Satu file, satu password.</p></article>
-    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon">↗</div><h3>Paste hosting</h3><p>Link syntax highlight, raw link, QR, password, dan masa berlaku yang bisa diatur.</p></article>
-    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon">≡</div><h3>Diff &amp; Analyzer</h3><p>Bandingkan dua versi kode side-by-side dan cek ukuran, baris, serta error syntax.</p></article>
-    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon">⚡</div><h3>Bot &amp; REST API</h3><p>Endpoint konsisten dengan API key, webhook Telegram, dan incoming WhatsApp.</p></article>
+    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5-5 7 5 7M16 5l5 7-5 7M14 4l-4 16"/></svg></div><h3>Obfuscator 3 bahasa</h3><p>JavaScript dengan string array &amp; packer, HTML dengan anti-copy, Python berlapis base64+zlib+marshal.</p></article>
+    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 20v-5h5M4 9l5-5M20 15l-5 5M10 10h4v4h-4z"/></svg></div><h3>Minify &amp; Beautify</h3><p>JS, HTML, CSS, JSON, dan Python. Ratakan atau rapikan kode dalam satu klik.</p></article>
+    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Vault .vault.html</h3><p>Enkripsi AES-256-GCM + PBKDF2 sepenuhnya di browser. Satu file, satu password.</p></article>
+    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 13.5a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 0 0-5.7-5.7l-1.3 1.3M13.5 10.5a4 4 0 0 0-5.7 0L5.5 12.8a4 4 0 0 0 5.7 5.7l1.3-1.3"/></svg></div><h3>Paste hosting</h3><p>Link syntax highlight, raw link, QR, password, dan masa berlaku yang bisa diatur.</p></article>
+    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M6.5 9h2M15.5 9h2M6.5 13h2M15.5 13h2"/></svg></div><h3>Diff &amp; Analyzer</h3><p>Bandingkan dua versi kode side-by-side dan cek ukuran, baris, serta error syntax.</p></article>
+    <article class="card feature-card tilt-card" data-tilt><div class="feature-icon"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/></svg></div><h3>Bot &amp; REST API</h3><p>Endpoint konsisten dengan API key, webhook Telegram, dan incoming WhatsApp.</p></article>
   </div>
 
   <div class="section-head" data-reveal><div><span class="kicker">Cara kerja</span><h2>Tiga langkah selesai</h2></div></div>
@@ -86,9 +144,13 @@
       </main>
     </div>
   </div>
-  <nav class="dock" id="dock" aria-label="Navigasi utama" data-index="0" style="--i:0">
-    <span class="dock-arch" aria-hidden="true"><svg viewBox="0 0 100 64" preserveAspectRatio="none"><path d="M0 63C17 63 20 5 50 5S83 63 100 63"/></svg></span>
-    <a class="dock-item active" data-nav="home" href="/" aria-current="page"><svg class="dock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><small>Beranda</small></a><a class="dock-item" data-nav="tools" href="/tools"><svg class="dock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2 2 0 0 0 2.8 2.8l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.8 2.8-2.8-.7-.7-2.8z"/></svg><small>Tools</small></a><a class="dock-item" data-nav="hosting" href="/hosting"><svg class="dock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM3 3h18v4H3zM9 12h6v2H9z"/></svg><small>Hosting</small></a><a class="dock-item" data-nav="dashboard" href="/admin"><svg class="dock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 8h6V4h-6z"/></svg><small>Admin</small></a><a class="dock-item" data-nav="docs" href="/docs"><svg class="dock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 13h8M8 17h6"/></svg><small>Docs</small></a>
+  <div class="gsb-scrim" id="sidebar-scrim" hidden></div>
+  <nav class="bottom-nav" aria-label="Navigasi cepat">
+    <a class="bottom-item active" data-nav="home" href="/"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><small>Beranda</small></a>
+    <a class="bottom-item" data-nav="tools" href="/tools"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2 2 0 0 0 2.8 2.8l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.8 2.8-2.8-.7-.7-2.8z"/></svg><small>Tools</small></a>
+    <a class="bottom-item" data-nav="hosting" href="/hosting"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM3 3h18v4H3zM9 12h6v2H9z"/></svg><small>Hosting</small></a>
+    <a class="bottom-item" data-nav="dashboard" href="/admin"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 8h6V4h-6z"/></svg><small>Admin</small></a>
+    <a class="bottom-item" data-nav="docs" href="/docs"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 13h8M8 17h6"/></svg><small>Docs</small></a>
   </nav>
   <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
   <div id="modal-root"></div>
