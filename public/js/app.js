@@ -354,14 +354,17 @@
         shell.classList.toggle('collapsed');
         var isCollapsed = shell.classList.contains('collapsed');
         collapse.setAttribute('aria-expanded', String(!isCollapsed));
-        collapse.setAttribute('aria-label', isCollapsed ? 'Buka sidebar' : 'Tutup sidebar');
+        collapse.setAttribute('aria-label', isCollapsed ? 'Buka sidebar' : 'Ciutkan sidebar');
         try { localStorage.setItem('nexus-sidebar-collapsed', isCollapsed ? '1' : '0'); } catch (e) { /* noop */ }
         window.setTimeout(function () { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); }, 320);
       });
       try {
-        if (localStorage.getItem('nexus-sidebar-collapsed') === '1') {
+        var savedRail = localStorage.getItem('nexus-sidebar-collapsed');
+        var tablet = window.innerWidth >= 768 && window.innerWidth < 1024;
+        if (savedRail === '1' || (savedRail === null && tablet)) {
           shell.classList.add('collapsed');
           collapse.setAttribute('aria-expanded', 'false');
+          collapse.setAttribute('aria-label', 'Buka sidebar');
         }
       } catch (e) { /* noop */ }
     }
@@ -370,15 +373,16 @@
     if (search) {
       search.addEventListener('input', function () {
         var q = search.value.trim().toLowerCase();
-        var items = document.querySelectorAll('.nav-item');
+        var items = document.querySelectorAll('.gsb-item');
         items.forEach(function (item) {
-          var label = (item.querySelector('.nav-label') || item).textContent.toLowerCase();
+          var label = (item.querySelector('.gsb-label') || item).textContent.toLowerCase();
           item.style.display = !q || label.indexOf(q) !== -1 ? '' : 'none';
         });
       });
       document.addEventListener('keydown', function (e) {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
+          if (window.NEXUS_SIDEBAR && window.NEXUS_SIDEBAR.expand(true)) return;
           search.focus();
           search.select();
         }
@@ -414,10 +418,11 @@
           var group = document.getElementById('custom-nav-group');
           if (group) {
             var a = document.createElement('a');
-            a.className = 'nav-item';
+            a.className = 'gsb-item';
             a.href = url.trim();
-            a.innerHTML = '<span class="nav-dot" style="--dot:#ff8fc7"></span><span class="nav-label"></span>';
-            a.querySelector('.nav-label').textContent = name.trim().slice(0, 32);
+            a.innerHTML = '<span class="gsb-ic"><span class="gsb-dot" style="--dot:#ff8fc7"></span></span><span class="gsb-label"></span>';
+            a.querySelector('.gsb-label').textContent = name.trim().slice(0, 32);
+            a.setAttribute('data-tip', name.trim().slice(0, 32));
             group.appendChild(a);
           }
           var b = document.getElementById('modal-close');
@@ -428,7 +433,7 @@
     }
 
     var page = document.body.getAttribute('data-page') || '';
-    document.querySelectorAll('.nav-item[data-nav]').forEach(function (item) {
+    document.querySelectorAll('.gsb-item[data-nav]').forEach(function (item) {
       if (item.getAttribute('data-nav') === page) {
         item.classList.add('active');
         item.setAttribute('aria-current', 'page');
@@ -474,14 +479,13 @@
       toast(ok ? 'Disalin ke clipboard.' : 'Gagal menyalin. Pilih teks lalu salin manual.', ok ? 'ok' : 'err');
     });
 
-    var upgrade = document.querySelector('[data-pro-upgrade]');
-    if (upgrade) upgrade.addEventListener('click', function () {
+    document.querySelectorAll('[data-pro-upgrade]').forEach(function (upgrade) { upgrade.addEventListener('click', function () {
       openModal({
         title: 'Upgrade ke Pro',
         body: '<p class="card-sub">Paket Pro menaikkan kuota harian, batas file, dan prioritas antrean bot. Buat lisensi berbayar dari panel Lisensi setelah pembayaran dikonfigurasi.</p>',
         footer: '<a class="btn btn-primary btn-sm" href="/admin/licenses">Buka Lisensi</a>'
       });
-    });
+    }); });
 
     var profileMenu = document.getElementById('profile-menu');
     if (profileMenu) profileMenu.addEventListener('click', function () {

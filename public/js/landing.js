@@ -91,9 +91,6 @@
       showEverything();
     }
 
-    document.querySelectorAll('.nav-item').forEach(function (item, i) {
-      gsap.fromTo(item, { x: -14, opacity: 0 }, { x: 0, opacity: 1, duration: .55, delay: .04 * i, ease: 'power2.out' });
-    });
   }
 
   function initThree() {

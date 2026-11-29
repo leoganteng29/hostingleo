@@ -1,6 +1,6 @@
 /* ==========================================================================
    NEXUS CODE HUB — shell.js
-   Splash "Mulai Terbang" + drawer sidebar untuk tampilan mobile.
+   Splash "Mulai Terbang" + sidebar kaca (drawer di HP, rail di desktop).
    ========================================================================== */
 (function () {
   'use strict';
@@ -87,32 +87,144 @@
     if (!reduced) timer = window.setTimeout(launch, 4300);
   }
 
+  var MOBILE = '(max-width: 767px)';
+  function isMobile() { return !!(window.matchMedia && window.matchMedia(MOBILE).matches); }
+  function railOn() {
+    var shell = document.getElementById('app-shell');
+    return !!shell && shell.classList.contains('collapsed') && !isMobile();
+  }
+
+  /* Drawer mobile: panel kaca melayang + scrim tanpa blur */
   function initDrawer() {
     var button = document.getElementById('menu-btn');
     var close = document.getElementById('sidebar-close');
     var scrim = document.getElementById('sidebar-scrim');
-    if (!button || !scrim) return;
+    var sidebar = document.getElementById('sidebar');
+    if (!button || !scrim || !sidebar) return;
+    var hideTimer = null;
+
+    sidebar.querySelectorAll('.gsb-item').forEach(function (item, i) { item.style.setProperty('--i', String(i)); });
 
     function open(state) {
-      document.body.classList.toggle('sidebar-open', !!state);
-      var sidebar = document.getElementById('sidebar');
-      if (sidebar) sidebar.classList.toggle('open', !!state);
-      scrim.hidden = !state;
-      button.setAttribute('aria-expanded', String(!!state));
+      state = !!state;
+      if (state === document.body.classList.contains('sidebar-open')) return;
+      document.body.classList.toggle('sidebar-open', state);
+      sidebar.classList.toggle('open', state);
+      button.setAttribute('aria-expanded', String(state));
+      window.clearTimeout(hideTimer);
+      if (state) {
+        scrim.hidden = false;
+        window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { scrim.classList.add('show'); }); });
+      } else {
+        scrim.classList.remove('show');
+        hideTimer = window.setTimeout(function () { scrim.hidden = true; }, reduced ? 0 : 360);
+      }
     }
 
     button.addEventListener('click', function () { open(!document.body.classList.contains('sidebar-open')); });
     if (close) close.addEventListener('click', function () { open(false); });
     scrim.addEventListener('click', function () { open(false); });
-    document.querySelectorAll('.sidebar a[href]').forEach(function (link) {
-      link.addEventListener('click', function () { open(false); });
+    sidebar.querySelectorAll('a[href]').forEach(function (link) {
+      link.addEventListener('click', function () { if (isMobile()) open(false); });
     });
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') open(false);
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth >= 820) open(false);
+      if (!isMobile()) open(false);
     });
+  }
+
+  /* Interaksi sidebar: tooltip rail, spotlight hover, tab aktif, expand dari rail */
+  function initGlassSidebar() {
+    var sidebar = document.getElementById('sidebar');
+    if (!sidebar) return;
+    var shell = document.getElementById('app-shell');
+    var toggle = document.getElementById('sidebar-collapse');
+
+    // tab putih di kanan: ikon + nama halaman aktif
+    var page = document.body.getAttribute('data-page') || '';
+    var active = page ? sidebar.querySelector('.gsb-item[data-nav="' + page + '"]') : null;
+    var tabLabel = document.getElementById('gsb-tab-label');
+    var tabIcon = document.getElementById('gsb-tab-ic');
+    if (active) {
+      active.classList.add('active');
+      active.setAttribute('aria-current', 'page');
+      var text = active.querySelector('.gsb-label');
+      if (tabLabel && text) tabLabel.textContent = text.textContent;
+      var ic = active.querySelector('.gsb-ic');
+      if (tabIcon && ic) tabIcon.innerHTML = ic.outerHTML;
+    } else if (tabIcon) {
+      var logo = sidebar.querySelector('.gsb-plane');
+      if (logo) tabIcon.appendChild(logo.cloneNode(true));
+    }
+
+    // tooltip untuk mode rail
+    var tip = document.createElement('div');
+    tip.className = 'gsb-tip';
+    tip.setAttribute('role', 'tooltip');
+    document.body.appendChild(tip);
+    function showTip(el) {
+      if (!railOn()) return;
+      var label = el.getAttribute('data-tip');
+      if (!label) return;
+      var r = el.getBoundingClientRect();
+      tip.textContent = label;
+      tip.style.left = (r.right + 14) + 'px';
+      tip.style.top = (r.top + r.height / 2) + 'px';
+      tip.classList.add('show');
+    }
+    function hideTip() { tip.classList.remove('show'); }
+    sidebar.addEventListener('pointerover', function (event) {
+      var el = event.target.closest ? event.target.closest('[data-tip]') : null;
+      if (el && event.pointerType !== 'touch') showTip(el); else hideTip();
+    });
+    sidebar.addEventListener('pointerleave', hideTip);
+    sidebar.addEventListener('focusin', function (event) {
+      var el = event.target.closest ? event.target.closest('[data-tip]') : null;
+      if (el) showTip(el);
+    });
+    sidebar.addEventListener('focusout', hideTip);
+    sidebar.addEventListener('scroll', hideTip, true);
+
+    // spotlight kaca mengikuti pointer
+    sidebar.addEventListener('pointermove', function (event) {
+      if (event.pointerType === 'touch') return;
+      var item = event.target.closest ? event.target.closest('.gsb-item') : null;
+      if (!item) return;
+      var r = item.getBoundingClientRect();
+      item.style.setProperty('--mx', (event.clientX - r.left) + 'px');
+      item.style.setProperty('--my', (event.clientY - r.top) + 'px');
+    });
+
+    // dari rail: logo & kolom cari membuka sidebar
+    function expand(focusSearch) {
+      if (!railOn() || !toggle) return false;
+      hideTip();
+      toggle.click();
+      if (focusSearch) {
+        window.setTimeout(function () {
+          var input = document.getElementById('sidebar-search');
+          if (input) { input.focus(); input.select(); }
+        }, reduced ? 60 : 420);
+      }
+      return true;
+    }
+    var logoLink = document.getElementById('sidebar-logo');
+    if (logoLink) logoLink.addEventListener('click', function (event) {
+      if (expand(false)) event.preventDefault();
+    });
+    var searchBox = sidebar.querySelector('.gsb-search');
+    if (searchBox) searchBox.addEventListener('click', function (event) {
+      if (expand(true)) event.preventDefault();
+    });
+    window.NEXUS_SIDEBAR = { expand: expand };
+
+    // transisi hanya aktif setelah render pertama (hindari animasi saat memuat state tersimpan)
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () { document.documentElement.classList.add('gsb-ready'); });
+    });
+    if (shell) shell.removeAttribute('hidden');
   }
 
   function initQuickSearch() {
@@ -120,10 +232,15 @@
     var search = document.getElementById('sidebar-search');
     if (!button || !search) return;
     button.addEventListener('click', function () {
-      if (window.innerWidth < 820 && !document.body.classList.contains('sidebar-open')) {
-        var menu = document.getElementById('menu-btn');
-        if (menu) menu.click();
+      if (isMobile()) {
+        if (!document.body.classList.contains('sidebar-open')) {
+          var menu = document.getElementById('menu-btn');
+          if (menu) menu.click();
+        }
+        window.setTimeout(function () { search.focus(); }, reduced ? 60 : 380);
+        return;
       }
+      if (window.NEXUS_SIDEBAR && window.NEXUS_SIDEBAR.expand(true)) return;
       search.focus();
       search.select();
     });
@@ -152,6 +269,7 @@
   function boot() {
     initSplash();
     initDrawer();
+    initGlassSidebar();
     initQuickSearch();
     initAccent();
   }

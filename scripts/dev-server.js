@@ -17,7 +17,7 @@ const { URL } = require('url');
 
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
-const API_DIR = path.join(ROOT, 'server');
+const API_DIR = path.join(ROOT, 'api');
 let PORT = Number(process.env.PORT || 3000);
 let HOST = process.env.HOST || '0.0.0.0';
 

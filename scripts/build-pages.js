@@ -25,7 +25,9 @@ const ICONS = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   arrowRight: '<path d="M5 12h14M14 7l5 5-5 5"/>',
   sparkle: '<path d="M12 3.2 14 9l5.8 2-5.8 2-2 5.8-2-5.8-5.8-2L10 9l2-5.8Z"/><path d="m18.8 16.5.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5Z"/>',
-  chevron: '<path d="m9 6 6 6-6 6"/>'
+  chevron: '<path d="m9 6 6 6-6 6"/>',
+  chevronLeft: '<path d="m15 6-6 6 6 6"/>',
+  crown: '<path d="M3.5 8.5 8 12l4-6.5 4 6.5 4.5-3.5-1.8 10H5.3z"/>'
 };
 
 function icon(name, cls) {
@@ -39,76 +41,73 @@ function planeMark(cls) {
     '</svg>';
 }
 
+function esc(text) {
+  return String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+
 function navItem(page, label, href, iconName, badge, dot) {
-  return '<a class="nav-item" data-nav="' + page + '" href="' + href + '">' +
-    (dot ? '<span class="nav-dot" style="--dot:' + dot + '"></span>' : icon(iconName)) +
-    '<span class="nav-label">' + label + '</span>' +
-    (badge ? '<span class="nav-badge">' + badge + '</span>' : '') +
+  return '<a class="gsb-item" data-nav="' + page + '" data-tip="' + esc(label) + '" href="' + href + '">' +
+    '<span class="gsb-ic">' + (dot ? '<span class="gsb-dot" style="--dot:' + dot + '"></span>' : icon(iconName, 'gsb-svg')) + '</span>' +
+    '<span class="gsb-label">' + esc(label) + '</span>' +
+    (badge ? '<span class="gsb-badge">' + badge + '</span>' : '') +
     '</a>';
 }
 
+/* Sidebar "Glassy V10": kapsul kaca yang bisa diciutkan jadi rail ikon,
+ * item aktif berupa pill putih yang menyambung ke tab putih di sisi kanan. */
 function sidebar() {
   return `
-  <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
-    <div class="sidebar-head">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">${planeMark()}</span>
-        <span class="brand-copy">
-          <span class="brand-name">NEXUS CODE HUB</span>
-          <span class="brand-sub">toolkit • bot • api</span>
-        </span>
+  <aside class="gsb" id="sidebar" aria-label="Navigasi utama">
+    <div class="gsb-main">
+      <div class="gsb-head">
+        <a class="gsb-logo" id="sidebar-logo" href="/" data-tip="Buka sidebar" aria-label="NEXUS CODE HUB — Beranda">${planeMark('gsb-plane')}</a>
+        <div class="gsb-title">
+          <span class="gsb-name">NEXUS CODE HUB</span>
+          <span class="gsb-sub">toolkit • bot • api</span>
+        </div>
+        <button class="gsb-round gsb-collapse" id="sidebar-collapse" type="button" aria-expanded="true" aria-label="Ciutkan sidebar" title="Ciutkan sidebar">${icon('chevronLeft', 'gsb-svg')}</button>
+        <button class="gsb-round gsb-close" id="sidebar-close" type="button" aria-label="Tutup menu" title="Tutup menu">${icon('close', 'gsb-svg')}</button>
       </div>
-      <button class="icon-btn collapse-btn sidebar-collapse" id="sidebar-collapse" type="button" aria-label="Ciutkan sidebar" aria-pressed="false" title="Ciutkan sidebar">
-        ${icon('chevron', 'bi')}
-      </button>
-      <button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Tutup menu" title="Tutup menu">
-        ${icon('close', 'bi')}
-      </button>
-    </div>
-    <div class="sidebar-search">
-      <label class="side-search search-field" for="sidebar-search">
-        ${icon('search')}
+      <label class="gsb-search" for="sidebar-search" data-tip="Cari menu">
+        <span class="gsb-ic">${icon('search', 'gsb-svg')}</span>
         <input id="sidebar-search" type="search" placeholder="Cari menu..." autocomplete="off" aria-label="Cari menu">
-        <span class="search-hint">⌘K</span>
+        <kbd class="gsb-kbd">⌘K</kbd>
       </label>
+      <nav class="gsb-nav" aria-label="Menu utama">
+        <div class="gsb-scroll">
+          <div class="gsb-group">
+            ${navItem('home', 'Beranda', '/', 'home')}
+            ${navItem('tools', 'Code Tools', '/tools', 'tools', 'PRO')}
+            ${navItem('hosting', 'Hosting & Paste', '/hosting', 'hosting')}
+          </div>
+          <div class="gsb-group" id="custom-nav-group"></div>
+          <div class="gsb-sec"><span class="gsb-sec-text">Bot &amp; API</span><button class="gsb-add" id="section-add" type="button" aria-label="Tambah pintasan" title="Tambah pintasan">${icon('plus', 'gsb-svg')}</button></div>
+          <div class="gsb-group">
+            ${navItem('dashboard', 'Dashboard', '/admin', 'dashboard', '', '#22d3ee')}
+            ${navItem('users', 'User', '/admin/users', 'users', '', '#8b7cf6')}
+            ${navItem('licenses', 'Lisensi', '/admin/licenses', 'license', '', '#ffd75e')}
+            ${navItem('broadcast', 'Broadcast', '/admin/broadcast', 'broadcast', '', '#ff8fc7')}
+            ${navItem('logs', 'Log & Monitoring', '/admin/logs', 'logs', '', '#ef4d6a')}
+            ${navItem('docs', 'Dokumentasi API', '/docs', 'docs', '', '#a3e635')}
+          </div>
+        </div>
+      </nav>
+      <div class="gsb-foot">
+        <div class="gsb-pro">
+          <button class="gsb-ring" type="button" data-pro-upgrade data-tip="Go Pro" aria-label="Upgrade ke Pro">${icon('crown', 'gsb-svg')}</button>
+          <span class="gsb-pro-copy"><strong>Go Pro</strong><small>Fitur penuh</small></span>
+          <button class="gsb-up" type="button" data-pro-upgrade>Upgrade</button>
+        </div>
+        <div class="gsb-me">
+          <span class="gsb-av" aria-hidden="true">NX<i class="gsb-live"></i></span>
+          <span class="gsb-me-copy"><span class="gsb-me-name" id="profile-name">Owner</span><span class="gsb-me-sub">Online</span></span>
+          <button class="gsb-more" id="profile-menu" type="button" aria-label="Keluar" title="Keluar" data-tip="Keluar">${icon('login', 'gsb-svg')}</button>
+        </div>
+      </div>
     </div>
-    <nav class="side-nav" aria-label="Menu utama">
-      <div class="sidebar-scroll">
-        <div class="nav-group">
-          ${navItem('home', 'Beranda', '/', 'home')}
-          ${navItem('tools', 'Code Tools', '/tools', 'tools', 'PRO')}
-          ${navItem('hosting', 'Hosting & Paste', '/hosting', 'hosting')}
-        </div>
-        <div class="nav-group" id="custom-nav-group"></div>
-        <div class="section-title">BOT &amp; API <button class="section-add" id="section-add" type="button" aria-label="Tambah pintasan" title="Tambah pintasan">+</button></div>
-        <div class="nav-group">
-          ${navItem('dashboard', 'Dashboard', '/admin', 'dashboard', '', '#22d3ee')}
-          ${navItem('users', 'User', '/admin/users', 'users', '', '#8b7cf6')}
-          ${navItem('licenses', 'Lisensi', '/admin/licenses', 'license', '', '#ffd75e')}
-          ${navItem('broadcast', 'Broadcast', '/admin/broadcast', 'broadcast', '', '#ff8fc7')}
-          ${navItem('logs', 'Log & Monitoring', '/admin/logs', 'logs', '', '#ef4d6a')}
-          ${navItem('docs', 'Dokumentasi API', '/docs', 'docs', '', '#a3e635')}
-        </div>
-      </div>
-    </nav>
-    <div class="sidebar-foot">
-      <div class="pro-card">
-        <h4>Go Pro ✨</h4>
-        <p>Batas harian lebih besar, file hingga 4 MB, dan prioritas antrean bot.</p>
-        <button class="btn btn-yellow btn-sm" type="button" data-pro-upgrade>Upgrade</button>
-      </div>
-      <div class="side-links">
-        <a class="side-link" href="/docs"><span>?</span> Pusat bantuan</a>
-        <a class="side-link" href="/admin/logs"><span>◎</span> Monitoring</a>
-      </div>
-      <div class="profile side-profile">
-        <span class="avatar avatar-mini" aria-hidden="true">NX</span>
-        <span class="profile-meta profile-copy">
-          <span class="profile-name" id="profile-name">Owner</span>
-          <span class="profile-status"><span class="online-dot"></span> Online</span>
-        </span>
-        <a class="icon-btn profile-more" id="profile-menu" href="/login" aria-label="Keluar" title="Ganti akun">${icon('login')}</a>
-      </div>
+    <div class="gsb-tab" aria-hidden="true">
+      <span class="gsb-tab-ic" id="gsb-tab-ic"></span>
+      <span class="gsb-tab-label" id="gsb-tab-label"></span>
     </div>
   </aside>`;
 }
@@ -164,6 +163,7 @@ function head(title, description, pageScripts) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/sidebar.css">
 ${threeTag}
 ${scripts}
 </head>`;
@@ -185,7 +185,7 @@ function shell(opts) {
       </main>
     </div>
   </div>
-  <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+  <div class="gsb-scrim" id="sidebar-scrim" hidden></div>
   ${bottomNav(opts.page)}`;
   return `${head(opts.title, opts.description, opts.scripts)}
 <body data-page="${opts.page}">
